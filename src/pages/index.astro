@@ -1,0 +1,40 @@
+---
+import BaseLayout from '@/layouts/base.astro';
+import Hero from '@/components/hero.astro';
+import Manifesto from '@/components/manifesto.astro';
+import Statement from '@/components/statement.astro';
+import Expertise from '@/components/expertise.astro';
+import TeamMarquee from '@/components/team-marquee.astro';
+import Contacts from '@/components/contacts.astro';
+import { getChrome, getHome } from '@/utils/content';
+
+const [page, chrome] = await Promise.all([getHome(), getChrome()]);
+---
+
+<BaseLayout chrome={chrome} title={page.title}>
+  <Hero hero={page.hero} />
+  <Manifesto manifesto={page.manifesto} />
+  <Statement
+    id="agency"
+    titleHtml={page.agency.title}
+    bodyHtml={page.agency.bodyHtml}
+    amount={page.agency.amount}
+  />
+  <Statement
+    id="solution"
+    titleHtml={page.solution.title}
+    bodyHtml={page.solution.bodyHtml}
+    amount={page.solution.amount}
+    columnClass="col-span-1"
+  />
+  <Expertise expertise={page.expertise} />
+  <Statement
+    id="team"
+    titleHtml={page.team.titleHtml}
+    bodyHtml={page.team.bodyHtml}
+    amount={page.team.amount}
+    sectionClass="min-h-screen py-20 lg:py-40 flex flex-col justify-center"
+  />
+  <TeamMarquee rows={page.teamRows} />
+  <Contacts slot="after" contacts={page.contacts} />
+</BaseLayout>
