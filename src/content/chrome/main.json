@@ -1,0 +1,36 @@
+{
+  "htmlLang": "it",
+  "header": {
+    "logoHref": "/",
+    "contact": {
+      "label": "Contattaci",
+      "href": "#contacts"
+    },
+    "menu": [
+      {
+        "label": "Home",
+        "href": "#home"
+      },
+      {
+        "label": "Studio",
+        "href": "#agency"
+      },
+      {
+        "label": "Soluzioni",
+        "href": "#solution"
+      },
+      {
+        "label": "Team",
+        "href": "#team"
+      }
+    ],
+    "closeLabel": "Chiudi"
+  },
+  "loader": {
+    "brand": "ORBITA",
+    "percent": "%"
+  },
+  "footer": {
+    "copyright": "© 2026 Orbita Studio — Milano"
+  }
+}

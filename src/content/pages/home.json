@@ -1,0 +1,171 @@
+{
+  "title": "Orbita Studio — Design e tecnologia per il digitale",
+  "hero": {
+    "titleHtml": "<span class=\"text-outline\">IDEE</span><br />CHE <br /> ORBITANO",
+    "descriptionHtml": "Progettiamo <strong>esperienze digitali</strong> dall’intersezione di <strong>design</strong> e <strong>tecnologia</strong>, per dare forma oggi alle idee che diventeranno il <strong>futuro</strong>."
+  },
+  "manifesto": {
+    "html": "Intrecciamo strategia, design e tecnologia per<br>dare forma a prodotti digitali chiari, solidi<br>e capaci di lasciare un segno duraturo.",
+    "amount": 3
+  },
+  "agency": {
+    "title": "STUDIO",
+    "bodyHtml": "Orbita è uno studio digitale italiano. Crediamo nel <strong>potere delle idee, del design e della tecnologia</strong> per costruire esperienze autentiche, capaci di connettere le imprese e le persone.",
+    "amount": 2.5
+  },
+  "solution": {
+    "title": "SOLUZIONI",
+    "bodyHtml": "Cerchiamo continuamente <strong>soluzioni digitali</strong> pensate per far crescere il tuo business, attraverso <strong>progetti su misura</strong> costruiti intorno alle esigenze del <strong>brand</strong>.",
+    "amount": 3
+  },
+  "expertise": {
+    "marqueeHtml": "Design e <span class=\"text-outline\">Tecnologia</span>",
+    "amount": 0.5,
+    "categories": [
+      {
+        "title": "Strategia",
+        "items": ["Posizionamento", "Strategia di brand", "Ricerca e analisi"]
+      },
+      {
+        "title": "Creatività",
+        "items": [
+          "Direzione creativa",
+          "Brand identity",
+          "UX/UI Design",
+          "Motion Design",
+          "Art direction"
+        ]
+      },
+      {
+        "title": "Tecnologia",
+        "items": [
+          "Sviluppo WebGL",
+          "Sviluppo Front-end",
+          "Web App",
+          "E-commerce",
+          "Design System",
+          "AI generativa"
+        ]
+      },
+      {
+        "title": "Produzione",
+        "items": [
+          "Modellazione 3D",
+          "Animazione 3D",
+          "Produzione video",
+          "Fotografia",
+          "Contenuti social"
+        ]
+      }
+    ]
+  },
+  "team": {
+    "titleHtml": "IL NOSTRO<br><span class=\"text-outline\">MODO</span><br>LAVORARE",
+    "bodyHtml": "Crediamo nel <strong>benessere delle persone</strong> per costruire risultati eccellenti.<br>Collaboriamo in modo solido, etico e da <strong>remoto</strong> per creare un <strong>ambiente dinamico</strong>, capace di adattarsi con flessibilità alle esigenze di ogni progetto.",
+    "amount": 3
+  },
+  "teamRows": [
+    {
+      "duration": 32,
+      "reverse": false,
+      "members": [
+        {
+          "name": "Luca",
+          "filled": true,
+          "role": "CEO e Strategy Manager",
+          "linkedin": "https://www.linkedin.com/"
+        },
+        {
+          "name": "Giulia",
+          "filled": false,
+          "role": "Direttrice creativa e operativa",
+          "linkedin": "https://www.linkedin.com/"
+        },
+        {
+          "name": "Matteo",
+          "filled": true,
+          "role": "Graphic Designer",
+          "linkedin": "https://www.linkedin.com/"
+        },
+        {
+          "name": "Sara",
+          "filled": false,
+          "role": "Full Stack Developer",
+          "linkedin": "https://www.linkedin.com/"
+        }
+      ]
+    },
+    {
+      "duration": 35,
+      "reverse": true,
+      "members": [
+        {
+          "name": "Elena",
+          "filled": true,
+          "role": "IT Expert e Full Stack Developer",
+          "linkedin": "https://www.linkedin.com/"
+        },
+        {
+          "name": "Davide",
+          "filled": false,
+          "role": "Fotografo e videomaker",
+          "linkedin": "https://www.linkedin.com/"
+        },
+        {
+          "name": "Chiara",
+          "filled": true,
+          "role": "3D Artist",
+          "linkedin": "https://www.linkedin.com/"
+        },
+        {
+          "name": "Marco",
+          "filled": false,
+          "role": "Creative Developer",
+          "linkedin": "https://www.linkedin.com/"
+        }
+      ]
+    },
+    {
+      "duration": 30,
+      "reverse": false,
+      "members": [
+        {
+          "name": "Pietro",
+          "filled": true,
+          "role": "Web Developer",
+          "linkedin": "https://www.linkedin.com/"
+        },
+        {
+          "name": "Anna",
+          "filled": false,
+          "role": "Graphic Designer",
+          "linkedin": "https://www.linkedin.com/"
+        },
+        {
+          "name": "Tommaso",
+          "filled": true,
+          "role": "Unity Developer",
+          "linkedin": "https://www.linkedin.com/"
+        },
+        {
+          "name": "Viola",
+          "filled": false,
+          "role": "Digital Fashion Designer & 3D Artist",
+          "linkedin": "https://www.linkedin.com/"
+        },
+        {
+          "name": "Leonardo",
+          "filled": true,
+          "role": "Produzione video",
+          "linkedin": "https://www.linkedin.com/"
+        }
+      ]
+    }
+  ],
+  "contacts": {
+    "eyebrow": "scrivici:",
+    "email": "info@orbita.studio",
+    "href": "mailto:info@orbita.studio",
+    "amount": 2
+  }
+}
