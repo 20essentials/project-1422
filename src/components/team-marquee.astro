@@ -1,0 +1,54 @@
+---
+import type { PageData } from '@/types/content';
+import { baseUrl } from '@/utils/functions';
+
+interface Props {
+  rows: PageData['teamRows'];
+}
+
+const { rows } = Astro.props;
+---
+
+<div class="overflow-hidden">
+  {
+    rows.map((row, rowIndex) => (
+      <h3
+        class:list={[
+          'strip-title',
+          rowIndex === 0 ? 'mt-20 lg:mt-40' : 'mt-12',
+          'no-words-splitted whitespace-nowrap flex strip slower',
+          row.reverse && 'reverse'
+        ]}
+        data-amount="0.5"
+        data-duration={row.duration}
+        data-direction={row.reverse ? 'reverse' : undefined}
+      >
+        {row.members.map((member) => (
+          <span class="mr-8 md:mr-10 lg:mr-20">
+            <span class={member.filled ? 'text-filled' : 'text-outline'}>{member.name}</span>
+            <div class="text-lg md:text-xl lg:text-3xl font-light mt-3 md:mt-4 flex items-end">
+              {' '}
+              {member.role}{' '}
+              <a
+                class="mx-4 inline-block"
+                href={member.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Go to LinkedIn profile"
+                data-cursor="60"
+              >
+                <img
+                  src={baseUrl('/assets/linkedin-in.svg')}
+                  height="20"
+                  width="24"
+                  class="block w-5 lg:w-7"
+                  alt=""
+                />
+              </a>
+            </div>
+          </span>
+        ))}
+      </h3>
+    ))
+  }
+</div>

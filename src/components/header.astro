@@ -1,0 +1,129 @@
+---
+import type { HeaderData } from '@/types/content';
+
+interface Props {
+  header: HeaderData;
+}
+
+const { header } = Astro.props;
+---
+
+<header
+  id="main-header"
+  data-open="false"
+  style="opacity: 0"
+  class="fixed inset-x-0 top-0 z-40 px-3 pt-3 text-white md:px-6 md:pt-5"
+>
+  <div
+    class="mx-auto flex w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-3 py-2.5 shadow-[0_18px_60px_-15px_rgba(0,0,0,0.8)] backdrop-blur-2xl md:w-fit md:justify-center md:gap-5 md:rounded-full md:px-4 md:py-2.5"
+  >
+    <a
+      href={header.logoHref}
+      data-cursor="400"
+      class="group inline-flex items-center gap-2.5"
+      aria-label="Orbita Studio"
+    >
+      <svg
+        class="size-4 text-white transition-transform duration-700 group-hover:rotate-180 md:size-5"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M12 1.5c.7 5.8 4.7 9.8 10.5 10.5-5.8.7-9.8 4.7-10.5 10.5C11.3 16.7 7.3 12.7 1.5 12 7.3 11.3 11.3 7.3 12 1.5Z"
+        ></path>
+      </svg>
+      <span
+        class="font-oswald text-lg font-semibold uppercase leading-none tracking-[0.22em] md:text-xl"
+      >
+        Orbita
+      </span>
+    </a>
+
+    <nav class="hidden md:block" aria-label="Menu principale">
+      <ul class="flex items-center gap-1 rounded-full border border-white/5 bg-black/25 p-1">
+        {
+          header.menu.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                title={`Vai a ${item.label}`}
+                data-cursor="100"
+                class="block rounded-full px-4 py-2 text-sm font-medium text-white/70 transition-all duration-300 hover:bg-white/10 hover:text-white"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={header.contact.href}
+        title={`Vai a ${header.contact.label}`}
+        data-cursor="100"
+        class="hidden items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-medium text-black transition-colors duration-300 hover:bg-white/80 sm:inline-flex"
+      >
+        <span class="size-1.5 rounded-full bg-black/70"></span>
+        {header.contact.label}
+      </a>
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition-colors duration-300 hover:bg-white/10 md:hidden"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label={header.closeLabel}
+      >
+        <span class="relative block h-3 w-4" aria-hidden="true">
+          <span
+            class="menu-line menu-line-top absolute left-0 top-0 h-px w-full bg-current transition-all duration-300"
+          ></span>
+          <span
+            class="menu-line menu-line-bottom absolute bottom-0 left-0 h-px w-full bg-current transition-all duration-300"
+          ></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="mobile-menu absolute left-3 right-3 top-full mx-auto mt-2 max-w-6xl md:hidden"
+  >
+    <nav
+      class="rounded-2xl border border-white/10 bg-black/70 p-3 shadow-[0_25px_80px_-20px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
+      aria-label="Menu mobile"
+    >
+      <ul class="flex flex-col">
+        {
+          header.menu.map((item, index) => (
+            <li>
+              <a
+                href={item.href}
+                title={`Vai a ${item.label}`}
+                data-cursor="100"
+                class="flex items-center justify-between rounded-xl px-4 py-3.5 font-oswald text-2xl uppercase tracking-wide text-white/85 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+              >
+                {item.label}
+                <span class="font-montserrat text-xs tracking-[0.2em] text-white/40">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href={header.contact.href}
+        title={`Vai a ${header.contact.label}`}
+        data-cursor="100"
+        class="mt-2 flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3.5 text-base font-medium text-black"
+      >
+        <span class="size-1.5 rounded-full bg-black/70"></span>
+        {header.contact.label}
+      </a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,17 @@
+---
+interface Props {
+  brand: string;
+  percent: string;
+}
+
+const { brand, percent } = Astro.props;
+---
+
+<div
+  id="loader"
+  style="letter-spacing: 4px"
+  class="min-h-screen bg-black text-white text-xl fixed inset-0 flex items-center justify-center font-extralight z-50 py-10"
+>
+  <h3 class="mr-2">{brand}</h3>
+  <span id="counter">0</span><span>{percent}</span>
+</div>

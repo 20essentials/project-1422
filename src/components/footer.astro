@@ -1,0 +1,37 @@
+---
+import type { FooterData } from '@/types/content';
+
+interface Props {
+  footer: FooterData;
+}
+
+const { footer } = Astro.props;
+---
+
+<footer class="text-white pb-10 lg:pb-14 lg:absolute bottom-0 left-0 right-0 words-splitted" data-amount="2">
+  <div class="container">
+    <div
+      class="flex flex-col gap-6 border-t border-white/10 pt-8 md:flex-row md:items-end md:justify-between"
+    >
+      <div class="flex flex-col gap-2">
+        <span class="font-oswald text-[11px] uppercase tracking-[0.4em] text-white/40">
+          Orbita Studio
+        </span>
+        <p class="font-oswald text-2xl md:text-3xl font-medium uppercase leading-none tracking-tight">
+          Design e tecnologia
+        </p>
+      </div>
+      <div class="flex items-center gap-6">
+        <p class="text-xs md:text-sm text-white/50">{footer.copyright}</p>
+        <a
+          href="#home"
+          data-cursor="60"
+          aria-label="Torna su"
+          class="inline-flex size-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors duration-300 hover:bg-white hover:text-black"
+        >
+          ↑
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,20 @@
+---
+import type { PageData } from '@/types/content';
+
+interface Props {
+  manifesto: PageData['manifesto'];
+}
+
+const { manifesto } = Astro.props;
+---
+
+<section class="min-h-screen mb-0 lg:mb-[50vh] py-40 flex items-center">
+  <div class="container">
+    <div
+      class="grid gap-20 text-3xl lg:text-[50px] leading-[1.2] md:text-center words-splitted font-oswald md:uppercase"
+      data-amount={manifesto.amount}
+    >
+      <p set:html={manifesto.html}></p>
+    </div>
+  </div>
+</section>

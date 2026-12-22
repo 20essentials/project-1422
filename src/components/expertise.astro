@@ -1,0 +1,42 @@
+---
+import type { PageData } from '@/types/content';
+
+interface Props {
+  expertise: PageData['expertise'];
+}
+
+const { expertise } = Astro.props;
+---
+
+<section
+  id="expertise"
+  class="min-h-screen mb-0 lg:mb-[50vh] py-40 flex flex-col justify-center items-center leading-[1.2]"
+>
+  <div class="overflow-hidden">
+    <h3
+      class="font-oswald font-semibold text-[60px] md:text-[50px] lg:text-[120px] xl:text-[150px] md:leading-[1em] text-white mb-10 md:mb-20 lg:mb-40 no-words-splitted whitespace-nowrap flex strip"
+      data-amount="0.5"
+    >
+      <span class="mr-8 md:mr-10 lg:mr-20" set:html={expertise.marqueeHtml}></span>
+      <span class="mr-8 md:mr-10 lg:mr-20" set:html={expertise.marqueeHtml}></span>
+    </h3>
+  </div>
+  <div class="container text-white lg:text-gray-300">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-20">
+      {
+        expertise.categories.map((category) => (
+          <div class="col-span-1 words-splitted" data-amount="1">
+            <h3 class="text-3xl font-medium border-b border-white/20 mb-4 pb-4">{category.title}</h3>
+            <ul>
+              {category.items.map((item) => (
+                <li class="py-2 text-xl font-medium bg-animate hover:before:top-0">
+                  <div class="mix-blend-difference">{item}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

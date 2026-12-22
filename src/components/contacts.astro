@@ -1,0 +1,20 @@
+---
+import type { PageData } from '@/types/content';
+
+interface Props {
+  contacts: PageData['contacts'];
+}
+
+const { contacts } = Astro.props;
+---
+
+<section id="contacts" class="min-h-[50vh] lg:min-h-screen lg:mt-[20vh] lg:pb-40 lg:pt-0 flex items-center">
+  <div class="container flex justify-center words-splitted" data-amount={contacts.amount}>
+    <div>
+      <p class="ml-1 lg:ml-2 lg:text-lg">{contacts.eyebrow}</p>
+      <h2 class="text-4xl md:text-6xl lg:text-[100px] 2xl:text-[130px] w-max text-gray-300 font-extralight">
+        <a href={contacts.href} class="leading-tight" data-cursor="200">{contacts.email}</a>
+      </h2>
+    </div>
+  </div>
+</section>

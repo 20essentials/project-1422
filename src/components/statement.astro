@@ -1,0 +1,30 @@
+---
+interface Props {
+  id: string;
+  titleHtml: string;
+  bodyHtml: string;
+  amount: number;
+  sectionClass?: string;
+  columnClass?: string;
+}
+
+const {
+  id,
+  titleHtml,
+  bodyHtml,
+  amount,
+  sectionClass = 'min-h-screen mb-0 lg:mb-[50vh] py-40 flex items-center',
+  columnClass = 'col-span-1 lg:col-start-2'
+} = Astro.props;
+---
+
+<section id={id} class={sectionClass}>
+  <div class="container">
+    <div class="grid lg:grid-cols-2 gap-20">
+      <div class={`${columnClass} words-splitted leading-[1.2]`} data-amount={amount}>
+        <h2 class="title" set:html={titleHtml}></h2>
+        <p class="subtitle" set:html={bodyHtml}></p>
+      </div>
+    </div>
+  </div>
+</section>
