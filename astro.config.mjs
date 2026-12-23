@@ -6,9 +6,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
-  server: {
-    port: 4322,
-  },
+  base: import.meta.env.DEV ? undefined : '/project-1422/',
+  site: import.meta.env.DEV
+    ? 'http://localhost:4321/'
+    : 'https://20essentials.github.io/project-1422/',
   vite: {
     plugins: [tailwindcss()],
   },
