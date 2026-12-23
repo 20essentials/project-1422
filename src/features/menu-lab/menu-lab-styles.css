@@ -1,0 +1,21 @@
+@layer base {
+  [data-menu-lab],
+  [data-menu-lab] * {
+    cursor: auto !important;
+  }
+
+  [data-menu-lab] button,
+  [data-menu-lab] a {
+    cursor: pointer !important;
+  }
+}
+
+[data-menu-lab] [data-tab-follow] button {
+  color: rgb(255 255 255 / 0.6);
+  transition: color 0.25s ease;
+}
+
+[data-menu-lab] [data-tab-follow] button[data-current='true'],
+[data-menu-lab] [data-tab-follow] button[data-active='true'] {
+  color: #000;
+}
