@@ -6,6 +6,9 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
+  build: {
+    assets: 'static',
+  },
   base: import.meta.env.DEV ? undefined : '/project-1422/',
   site: import.meta.env.DEV
     ? 'http://localhost:4321/'
