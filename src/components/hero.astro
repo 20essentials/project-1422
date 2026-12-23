@@ -8,13 +8,13 @@ interface Props {
 const { hero } = Astro.props;
 ---
 
-<section id="home" class="text-white min-h-screen flex items-end py-20 lg:py-60 mb-0 lg:mb-[50vh]">
+<section id="home" class="text-white h-svh flex items-center pt-24 pb-10 md:pb-14 lg:pb-16 lg:pt-28 mb-0 lg:mb-[50vh]">
   <div class="container">
-    <h1 id="main-title" style="opacity: 0" class="title xl:text-[130px]" set:html={hero.titleHtml}></h1>
+    <h1 id="main-title" style="opacity: 0" class="title text-[60px] leading-[0.95] mb-5 md:mb-6 lg:text-[92px] xl:text-[104px]" set:html={hero.titleHtml}></h1>
     <p
       id="main-description"
       style="opacity: 0"
-      class="subtitle leading-[1.2] max-w-[700px]"
+      class="subtitle leading-[1.35] max-w-[620px] text-[19px] md:text-[22px] lg:text-[24px]"
       set:html={hero.descriptionHtml}
     >
     </p>
