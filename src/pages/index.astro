@@ -29,12 +29,14 @@ const [page, chrome] = await Promise.all([getHome(), getChrome()]);
   />
   <Expertise expertise={page.expertise} />
   <Statement
-    id="team"
+    id="method"
     titleHtml={page.team.titleHtml}
     bodyHtml={page.team.bodyHtml}
     amount={page.team.amount}
     sectionClass="min-h-screen py-20 lg:py-40 flex flex-col justify-center"
   />
-  <TeamMarquee rows={page.teamRows} />
+  <div id="team">
+    <TeamMarquee rows={page.teamRows} />
+  </div>
   <Contacts slot="after" contacts={page.contacts} />
 </BaseLayout>

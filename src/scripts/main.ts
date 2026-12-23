@@ -42,10 +42,48 @@ const setupMobileMenu = () => {
   });
 };
 
+const setupMenuAnchors = () => {
+  const nav = document.querySelector<HTMLElement>('[data-menu-nav]');
+  if (!nav) return;
+
+  const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
+  const sections = links
+    .map((link) => document.querySelector<HTMLElement>(link.hash))
+    .filter((section): section is HTMLElement => section !== null);
+  if (!sections.length) return;
+
+  const setActive = (id: string) => {
+    links.forEach((link) => {
+      const active = link.hash === `#${id}`;
+      if (active) {
+        link.dataset.active = 'true';
+      } else {
+        delete link.dataset.active;
+      }
+      link.classList.toggle('text-white', active);
+      link.classList.toggle('text-white/55', !active);
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible[0]) setActive(visible[0].target.id);
+    },
+    { rootMargin: '-35% 0px -35% 0px', threshold: [0, 0.25, 0.5] },
+  );
+
+  sections.forEach((section) => observer.observe(section));
+  window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+};
+
 export const initSite = () => {
   if (typeof window === 'undefined') return;
 
   setupMobileMenu();
+  setupMenuAnchors();
 
   if (prefersReducedMotion()) {
     revealReducedMotion();
