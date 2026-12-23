@@ -1,4 +1,13 @@
 @layer base {
+  [data-menu-card] {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 222px;
+  }
+
+  [data-menu-card][data-out-view='true'] * {
+    animation-play-state: paused !important;
+  }
+
   [data-menu-lab],
   [data-menu-lab] * {
     cursor: auto !important;
