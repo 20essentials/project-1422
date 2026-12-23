@@ -1,0 +1,1 @@
+var e=(e,t=document)=>[...t.querySelectorAll(e)],t=e=>`${`/project-1422/`.replace(/\/+$/,``)}/${e.replace(/^\/+/,``)}`,n=()=>typeof window<`u`&&window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;export{t as n,n as r,e as t};

@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+preview
+public
+.opencode
+pnpm-lock.yaml
+*.md
+*.astro
+*.txt
