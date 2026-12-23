@@ -1,0 +1,65 @@
+<div class="flex w-full justify-center">
+  <header class="menu-v93 flex w-full items-center justify-between gap-4 rounded-full border-2 border-dashed border-white/40 bg-white/[0.07] px-3 py-2 backdrop-blur-xl">
+    <a href="/" class="flex shrink-0 items-center gap-2 pl-2" aria-label="Orbita Studio">
+      <span class="font-oswald text-sm font-semibold tracking-[0.18em] uppercase">Orbita</span>
+    </a>
+    <nav
+      data-menu-nav
+      data-tab-follow
+      aria-label="Menu V93"
+      class="menu-v93-nav relative flex w-max items-center gap-1 rounded-full p-1"
+    >
+      <span
+        data-tab-indicator
+        aria-hidden="true"
+        class="menu-v93-thumb pointer-events-none absolute top-0 left-0 rounded-full opacity-0 transition-[transform,width,height,opacity] duration-300"
+      ></span>
+      <button data-active="true" type="button" class="menu-v93-item">Home</button>
+      <button type="button" class="menu-v93-item">Servizi</button>
+      <button type="button" class="menu-v93-item">Progetti</button>
+      <button type="button" class="menu-v93-item">Contatti</button>
+    </nav>
+    <a
+      href="/"
+      class="menu-v93-cta shrink-0 rounded-full border border-dotted border-white/60 px-4 py-2 font-montserrat text-[11px] whitespace-nowrap text-white/90 transition-colors duration-300 hover:bg-white hover:text-black"
+    >
+      Richiedi Consulenza
+    </a>
+  </header>
+</div>
+
+<style>
+  .menu-v93::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px dotted rgb(255 255 255 / 0.3);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .menu-v93 {
+    position: relative;
+  }
+
+  .menu-v93-thumb {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.1));
+    backdrop-filter: blur(10px) saturate(180%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  }
+
+  .menu-v93-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.45rem 0.9rem;
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.68);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v93-item[data-active='true'],
+  .menu-v93-item[data-current='true'] {
+    color: #ffffff !important;
+  }
+</style>

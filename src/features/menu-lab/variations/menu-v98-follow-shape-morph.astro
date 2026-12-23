@@ -1,0 +1,122 @@
+<div class="flex w-full justify-center">
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V98"
+    class="menu-v98 relative flex w-max items-center gap-3 p-1"
+  >
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="pointer-events-none absolute top-0 left-0 bg-white opacity-0 transition-[transform,width,height,opacity,border-shape,corner-shape,border-radius] duration-300 ease-out"
+    ></span>
+    <button data-active="true" type="button" class="menu-v98-item menu-v98-circle" title="Home">HM</button>
+    <button type="button" class="menu-v98-item menu-v98-chevron" title="Studio">ST</button>
+    <button type="button" class="menu-v98-item menu-v98-hex" title="Soluzioni">SL</button>
+    <button type="button" class="menu-v98-item menu-v98-star" title="Lavori">LV</button>
+    <button type="button" class="menu-v98-item menu-v98-ticket" title="Contatti">CT</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v98-item {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    font-family: var(--orbita-font-display);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: rgb(255 255 255 / 0.7);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v98-circle {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 9999px;
+  }
+
+  .menu-v98-chevron {
+    width: 4.6rem;
+    height: 2.6rem;
+    padding-right: 0.6rem;
+  }
+
+  .menu-v98-hex {
+    width: 3.8rem;
+    height: 3.4rem;
+  }
+
+  .menu-v98-star {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .menu-v98-ticket {
+    width: 4.8rem;
+    height: 2.5rem;
+  }
+
+  @supports (border-shape: circle()) {
+    .menu-v98-circle,
+    .menu-v98-chevron,
+    .menu-v98-hex,
+    .menu-v98-star,
+    .menu-v98-ticket {
+      border-radius: 0;
+    }
+
+    .menu-v98-circle {
+      border-shape: circle();
+    }
+
+    .menu-v98-chevron {
+      border-shape: shape(
+        from top left,
+        hline to calc(100% - 0.6rem),
+        line to right center,
+        line to calc(100% - 0.6rem) bottom,
+        hline to left,
+        close
+      );
+    }
+
+    .menu-v98-hex {
+      border-shape: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    }
+
+    .menu-v98-star {
+      border-shape: polygon(
+        50% 0,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+      );
+    }
+
+    .menu-v98-ticket {
+      border-shape: shape(
+        from top left,
+        hline to right,
+        vline to calc(50% - 0.35rem),
+        line to calc(100% - 0.35rem) 50%,
+        line to right calc(50% + 0.35rem),
+        vline to bottom,
+        hline to left,
+        vline to calc(50% + 0.35rem),
+        line to 0.35rem 50%,
+        line to left calc(50% - 0.35rem),
+        vline to top,
+        close
+      );
+    }
+  }
+</style>

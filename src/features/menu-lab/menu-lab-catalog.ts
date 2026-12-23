@@ -66,6 +66,46 @@ import MenuV63 from "@/features/menu-lab/variations/menu-v63-follow-torre-diagon
 import MenuV64 from "@/features/menu-lab/variations/menu-v64-follow-panal-hexagono.astro";
 import MenuV65 from "@/features/menu-lab/variations/menu-v65-follow-panal-filas.astro";
 import MenuV66 from "@/features/menu-lab/variations/menu-v66-follow-hexagono-triangulos.astro";
+import MenuV67 from "@/features/menu-lab/variations/menu-v67-apple-liquid-glass.astro";
+import MenuV68 from "@/features/menu-lab/variations/menu-v68-liquid-glass-dock.astro";
+import MenuV69 from "@/features/menu-lab/variations/menu-v69-frosted-glass-pill.astro";
+import MenuV70 from "@/features/menu-lab/variations/menu-v70-glass-bevel.astro";
+import MenuV71 from "@/features/menu-lab/variations/menu-v71-aurora-glass.astro";
+import MenuV72 from "@/features/menu-lab/variations/menu-v72-grain-glass.astro";
+import MenuV73 from "@/features/menu-lab/variations/menu-v73-nested-glass-rings.astro";
+import MenuV74 from "@/features/menu-lab/variations/menu-v74-prism-glass.astro";
+import MenuV75 from "@/features/menu-lab/variations/menu-v75-glass-elevation.astro";
+import MenuV76 from "@/features/menu-lab/variations/menu-v76-frosted-rail.astro";
+import MenuV77 from "@/features/menu-lab/variations/menu-v77-dotted-pill.astro";
+import MenuV78 from "@/features/menu-lab/variations/menu-v78-dashed-capsule.astro";
+import MenuV79 from "@/features/menu-lab/variations/menu-v79-marching-ants.astro";
+import MenuV80 from "@/features/menu-lab/variations/menu-v80-dashed-follow.astro";
+import MenuV81 from "@/features/menu-lab/variations/menu-v81-dotted-dividers.astro";
+import MenuV82 from "@/features/menu-lab/variations/menu-v82-double-frame.astro";
+import MenuV83 from "@/features/menu-lab/variations/menu-v83-stitched-glass.astro";
+import MenuV84 from "@/features/menu-lab/variations/menu-v84-dash-dot-rhythm.astro";
+import MenuV85 from "@/features/menu-lab/variations/menu-v85-dotted-underline.astro";
+import MenuV86 from "@/features/menu-lab/variations/menu-v86-dashed-nodes.astro";
+import MenuV87 from "@/features/menu-lab/variations/menu-v87-header-eco-glass.astro";
+import MenuV88 from "@/features/menu-lab/variations/menu-v88-header-dashed-cta.astro";
+import MenuV89 from "@/features/menu-lab/variations/menu-v89-header-apple-glass.astro";
+import MenuV90 from "@/features/menu-lab/variations/menu-v90-header-minimal-cta.astro";
+import MenuV91 from "@/features/menu-lab/variations/menu-v91-header-glass-bevel.astro";
+import MenuV92 from "@/features/menu-lab/variations/menu-v92-header-aurora-cta.astro";
+import MenuV93 from "@/features/menu-lab/variations/menu-v93-header-stitched.astro";
+import MenuV94 from "@/features/menu-lab/variations/menu-v94-header-dynamic-shapes.astro";
+import MenuV95 from "@/features/menu-lab/variations/menu-v95-header-split-glass.astro";
+import MenuV96 from "@/features/menu-lab/variations/menu-v96-header-floating-dock.astro";
+import MenuV97 from "@/features/menu-lab/variations/menu-v97-follow-variable-width.astro";
+import MenuV98 from "@/features/menu-lab/variations/menu-v98-follow-shape-morph.astro";
+import MenuV99 from "@/features/menu-lab/variations/menu-v99-follow-clip-path.astro";
+import MenuV100 from "@/features/menu-lab/variations/menu-v100-follow-dashed-shapes.astro";
+import MenuV101 from "@/features/menu-lab/variations/menu-v101-follow-glass-shapes.astro";
+import MenuV102 from "@/features/menu-lab/variations/menu-v102-follow-rotated-tabs.astro";
+import MenuV103 from "@/features/menu-lab/variations/menu-v103-glass-apple-tabs.astro";
+import MenuV104 from "@/features/menu-lab/variations/menu-v104-dotted-grid-pill.astro";
+import MenuV105 from "@/features/menu-lab/variations/menu-v105-dashed-marching-bar.astro";
+import MenuV106 from "@/features/menu-lab/variations/menu-v106-follow-gradient-shapes.astro";
 
 export interface MenuVariation {
   number: string;
@@ -470,5 +510,245 @@ export const MENU_VARIATIONS: MenuVariation[] = [
     title: "Hexágono · seis sectores triangulares",
     description: "Seis triángulos rotados que forman un hexágono y se iluminan",
     component: MenuV66,
+  },
+  {
+    number: "V67",
+    title: "Apple · liquid glass",
+    description: "Refracción SVG, reflejos apilados y thumb de vidrio móvil",
+    component: MenuV67,
+  },
+  {
+    number: "V68",
+    title: "Dock · liquid glass refractivo",
+    description: "Vidrio sobre bandas de color con feDisplacementMap",
+    component: MenuV68,
+  },
+  {
+    number: "V69",
+    title: "Frosted · glass pill",
+    description: "Glasmorfismo clásico con blur, saturate y borde luminoso",
+    component: MenuV69,
+  },
+  {
+    number: "V70",
+    title: "Bevel · vidrio grueso",
+    description: "Biseles apilados con reflejo superior y sombra interna",
+    component: MenuV70,
+  },
+  {
+    number: "V71",
+    title: "Aurora · vidrio animado",
+    description: "Conic gradient giratorio detrás de una capa esmerilada",
+    component: MenuV71,
+  },
+  {
+    number: "V72",
+    title: "Grano · glass mate",
+    description: "Ruido SVG sobre vidrio esmerilado con blend overlay",
+    component: MenuV72,
+  },
+  {
+    number: "V73",
+    title: "Anillos · doble vidrio",
+    description: "Cáscara exterior punteada y núcleo de vidrio concéntrico",
+    component: MenuV73,
+  },
+  {
+    number: "V74",
+    title: "Prisma · bordes cromáticos",
+    description: "Reflejos cian y magenta en vidrio refractivo",
+    component: MenuV74,
+  },
+  {
+    number: "V75",
+    title: "Elevación · capas de vidrio",
+    description: "Tres planos desplazados con blur progresivo",
+    component: MenuV75,
+  },
+  {
+    number: "V76",
+    title: "Rail · vidrio con divisores",
+    description: "Barra esmerilada con separadores finos entre anclas",
+    component: MenuV76,
+  },
+  {
+    number: "V77",
+    title: "Píldora · borde punteado",
+    description: "Contorno dotted con indicador activo punteado",
+    component: MenuV77,
+  },
+  {
+    number: "V78",
+    title: "Cápsula · borde discontinuo",
+    description: "Contorno dashed grueso con follower a juego",
+    component: MenuV78,
+  },
+  {
+    number: "V79",
+    title: "Hormigas · dash animado",
+    description: "SVG stroke-dashoffset en contorno de píldora",
+    component: MenuV79,
+  },
+  {
+    number: "V80",
+    title: "Follower · contorno dashed",
+    description: "Indicador móvil con borde discontinuo sobre vidrio",
+    component: MenuV80,
+  },
+  {
+    number: "V81",
+    title: "Divisores · líneas dotted",
+    description: "Separadores verticales punteados y pastilla activa",
+    component: MenuV81,
+  },
+  {
+    number: "V82",
+    title: "Doble marco · dotted + dashed",
+    description: "Marco exterior punteado y marco interior discontinuo",
+    component: MenuV82,
+  },
+  {
+    number: "V83",
+    title: "Costura · vidrio dashed",
+    description: "Vidrio esmerilado con puntada discontinua y borde dotted",
+    component: MenuV83,
+  },
+  {
+    number: "V84",
+    title: "Ritmo · dash-dot",
+    description: "Patrón SVG mixto de guiones y puntos sobre la píldora",
+    component: MenuV84,
+  },
+  {
+    number: "V85",
+    title: "Subrayado · línea dotted",
+    description: "Subrayados punteados por ítem con barra activa",
+    component: MenuV85,
+  },
+  {
+    number: "V86",
+    title: "Nodos · riel dashed",
+    description: "Riel discontinuo con nodos circulares de vidrio",
+    component: MenuV86,
+  },
+  {
+    number: "V87",
+    title: "Header · vetro con CTA",
+    description: "Logo a sinistra, nav esmerilada y CTA a la derecha",
+    component: MenuV87,
+  },
+  {
+    number: "V88",
+    title: "Header · dashed + CTA",
+    description: "Barra discontinua con logo, nav y botón de consulta",
+    component: MenuV88,
+  },
+  {
+    number: "V89",
+    title: "Header · apple liquid glass",
+    description: "Cabecera refractiva con logo, nav y CTA de vidrio",
+    component: MenuV89,
+  },
+  {
+    number: "V90",
+    title: "Header · minimal + CTA",
+    description: "Logo, subrayado dotted y CTA outlines como eco-esa",
+    component: MenuV90,
+  },
+  {
+    number: "V91",
+    title: "Header · bisel de vidrio",
+    description: "Bloque grueso con logo, nav en relieve y CTA luminoso",
+    component: MenuV91,
+  },
+  {
+    number: "V92",
+    title: "Header · aurora + CTA",
+    description: "Resplandor animado detrás de nav y CTA translúcido",
+    component: MenuV92,
+  },
+  {
+    number: "V93",
+    title: "Header · costura dashed",
+    description: "Cabecera cosida con borde dotted interior y CTA",
+    component: MenuV93,
+  },
+  {
+    number: "V94",
+    title: "Header · formas dinámicas",
+    description: "Logo, pestañas de formas distintas y CTA a la derecha",
+    component: MenuV94,
+  },
+  {
+    number: "V95",
+    title: "Header · split glass",
+    description: "Separadores verticales entre logo, nav esmerilada y CTA",
+    component: MenuV95,
+  },
+  {
+    number: "V96",
+    title: "Header · floating dock",
+    description: "Dock flotante con insignia de logo y CTA circular",
+    component: MenuV96,
+  },
+  {
+    number: "V97",
+    title: "Follow · ancho variable",
+    description: "Anclas de distinto ancho con corner-shape dinámico",
+    component: MenuV97,
+  },
+  {
+    number: "V98",
+    title: "Follow · morph de formas",
+    description: "Círculo, chevron, hexágono, estrella y ticket a medida",
+    component: MenuV98,
+  },
+  {
+    number: "V99",
+    title: "Follow · clip-path",
+    description: "El indicador copia clip-path y dimensiones de cada ítem",
+    component: MenuV99,
+  },
+  {
+    number: "V100",
+    title: "Follow · dashed y formas",
+    description: "Bordes dashed/dotted con corner-shape y ancho dinámico",
+    component: MenuV100,
+  },
+  {
+    number: "V101",
+    title: "Follow · vidrio con formas",
+    description: "Indicador de vidrio que muta esquinas y tamaño",
+    component: MenuV101,
+  },
+  {
+    number: "V102",
+    title: "Follow · pestañas rotadas",
+    description: "Caja sin deformar pese a rotate y escalas diferentes",
+    component: MenuV102,
+  },
+  {
+    number: "V103",
+    title: "Glass · tabs refractivos",
+    description: "Liquid glass con pestañas de ancho desigual",
+    component: MenuV103,
+  },
+  {
+    number: "V104",
+    title: "Grid · píldora punteada",
+    description: "Fondo de puntos, vidrio esmerilado y borde dotted",
+    component: MenuV104,
+  },
+  {
+    number: "V105",
+    title: "Barra · marching ants + CTA",
+    description: "Contorno SVG animado con nav y CTA sin logo",
+    component: MenuV105,
+  },
+  {
+    number: "V106",
+    title: "Follow · gradientes y formas",
+    description: "El fondo degradado y la forma se sincronizan al pasar",
+    component: MenuV106,
   },
 ];

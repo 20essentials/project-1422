@@ -1,0 +1,59 @@
+<div class="flex w-full justify-center">
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V100"
+    class="menu-v100 relative flex w-max items-center gap-1.5 p-1"
+  >
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="pointer-events-none absolute top-0 left-0 bg-white opacity-0 transition-[transform,width,height,opacity,border-shape,corner-shape,border-radius] duration-300 ease-out"
+    ></span>
+    <button data-active="true" type="button" class="menu-v100-item menu-v100-a">Home</button>
+    <button type="button" class="menu-v100-item menu-v100-b">Servizi</button>
+    <button type="button" class="menu-v100-item menu-v100-c">Soluzioni Energetiche</button>
+    <button type="button" class="menu-v100-item menu-v100-d">Lavori</button>
+    <button type="button" class="menu-v100-item menu-v100-e">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v100-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.55rem 1rem;
+    border: 1.5px dashed rgb(255 255 255 / 0.45);
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.7);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v100-a {
+    border-radius: 9999px;
+  }
+
+  .menu-v100-b {
+    border-radius: 12px;
+    border-style: dotted;
+    corner-shape: squircle;
+  }
+
+  .menu-v100-c {
+    border-radius: 10px;
+    corner-shape: scoop;
+    padding-left: 1.3rem;
+  }
+
+  .menu-v100-d {
+    border-radius: 12px;
+    corner-shape: notch;
+    padding-right: 1.3rem;
+  }
+
+  .menu-v100-e {
+    border-radius: 9999px;
+    border-style: dashed;
+  }
+</style>

@@ -1,0 +1,132 @@
+<div class="menu-v89-stage relative flex w-full justify-center">
+  <span class="menu-v89-orb menu-v89-orb-a" aria-hidden="true"></span>
+  <span class="menu-v89-orb menu-v89-orb-b" aria-hidden="true"></span>
+  <header class="menu-v89 relative flex w-full items-center justify-between gap-4 rounded-full p-2">
+    <svg aria-hidden="true" class="menu-v89-filter" width="0" height="0">
+      <filter id="v89-liquid" primitiveUnits="objectBoundingBox">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.04" numOctaves="2" seed="9" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.04" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <a href="/" class="flex shrink-0 items-center gap-2 pl-2" aria-label="Orbita Studio">
+      <span class="menu-v89-mark" aria-hidden="true"></span>
+      <span class="font-oswald text-sm font-semibold tracking-[0.18em] uppercase">Orbita</span>
+    </a>
+    <nav
+      data-menu-nav
+      data-tab-follow
+      aria-label="Menu V89"
+      class="menu-v89-nav relative flex w-max items-center gap-0.5 rounded-full p-1"
+    >
+      <span
+        data-tab-indicator
+        aria-hidden="true"
+        class="menu-v89-thumb pointer-events-none absolute top-0 left-0 rounded-full opacity-0 transition-[transform,width,height,opacity] duration-300"
+      ></span>
+      <button data-active="true" type="button" class="menu-v89-item">Home</button>
+      <button type="button" class="menu-v89-item">Servizi</button>
+      <button type="button" class="menu-v89-item">Progetti</button>
+      <button type="button" class="menu-v89-item">News</button>
+      <button type="button" class="menu-v89-item">Contatti</button>
+    </nav>
+    <a href="/" class="menu-v89-cta shrink-0 rounded-full px-4 py-2 font-montserrat text-[11px] font-medium whitespace-nowrap">
+      Richiedi Consulenza
+    </a>
+  </header>
+</div>
+
+<style>
+  .menu-v89-stage {
+    isolation: isolate;
+  }
+
+  .menu-v89-orb {
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    filter: blur(26px);
+    pointer-events: none;
+  }
+
+  .menu-v89-orb-a {
+    top: -1rem;
+    left: 15%;
+    width: 12rem;
+    height: 5rem;
+    background: radial-gradient(circle, rgb(64 132 255 / 0.5), transparent 70%);
+  }
+
+  .menu-v89-orb-b {
+    right: 12%;
+    bottom: -1rem;
+    width: 12rem;
+    height: 5rem;
+    background: radial-gradient(circle, rgb(255 122 92 / 0.45), transparent 70%);
+  }
+
+  .menu-v89 {
+    --glass: #bbbbbc;
+    --light: #ffffff;
+    --dark: #000000;
+    background-color: color-mix(in srgb, var(--glass) 12%, transparent);
+    backdrop-filter: blur(8px) url(#v89-liquid) saturate(150%);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--light) 12%, transparent),
+      inset 1.8px 3px 0 -2px color-mix(in srgb, var(--light) 90%, transparent),
+      inset -2px -2px 0 -2px color-mix(in srgb, var(--light) 80%, transparent),
+      inset -1.5px 2.5px 0 -2px color-mix(in srgb, var(--dark) 20%, transparent),
+      0 6px 16px color-mix(in srgb, var(--dark) 10%, transparent);
+  }
+
+  .menu-v89-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .menu-v89-mark {
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1.5px solid rgb(255 255 255 / 0.9);
+    border-radius: 9999px;
+  }
+
+  .menu-v89-thumb {
+    background-color: color-mix(in srgb, var(--glass) 36%, transparent);
+    backdrop-filter: blur(6px) url(#v89-liquid) saturate(160%);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--light) 14%, transparent),
+      inset 2px 1px 0 -1px color-mix(in srgb, var(--light) 90%, transparent),
+      0 3px 6px color-mix(in srgb, var(--dark) 10%, transparent);
+  }
+
+  .menu-v89-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.45rem 0.85rem;
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.7);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v89-item[data-active='true'],
+  .menu-v89-item[data-current='true'] {
+    color: #ffffff !important;
+  }
+
+  .menu-v89-cta {
+    background: color-mix(in srgb, var(--glass) 40%, transparent);
+    backdrop-filter: blur(8px) url(#v89-liquid) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--light) 70%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--light) 20%, transparent);
+    color: #ffffff;
+    transition: background-color 0.25s ease;
+  }
+
+  .menu-v89-cta:hover {
+    background: color-mix(in srgb, var(--glass) 60%, transparent);
+  }
+</style>

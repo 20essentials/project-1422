@@ -1,0 +1,47 @@
+<div class="flex w-full justify-center">
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V97"
+    class="menu-v97 relative flex w-max items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] p-1.5"
+  >
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="pointer-events-none absolute top-0 left-0 bg-white opacity-0 transition-[transform,width,height,opacity,border-shape,corner-shape,border-radius] duration-300 ease-out"
+    ></span>
+    <button data-active="true" type="button" class="menu-v97-item menu-v97-pill" style="corner-shape: round">Home</button>
+    <button type="button" class="menu-v97-item menu-v97-squircle" style="corner-shape: squircle">Servizi</button>
+    <button type="button" class="menu-v97-item menu-v97-scoop" style="corner-shape: scoop">Soluzioni Energetiche</button>
+    <button type="button" class="menu-v97-item menu-v97-notch" style="corner-shape: notch">Lavori</button>
+    <button type="button" class="menu-v97-item menu-v97-pill" style="corner-shape: round">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v97-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.5rem 1.05rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 9999px;
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.65);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v97-item.menu-v97-squircle {
+    border-radius: 14px;
+  }
+
+  .menu-v97-item.menu-v97-scoop {
+    border-radius: 14px;
+    padding-right: 1.35rem;
+  }
+
+  .menu-v97-item.menu-v97-notch {
+    border-radius: 14px;
+    padding-left: 1.35rem;
+  }
+</style>

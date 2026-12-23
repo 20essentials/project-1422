@@ -1,0 +1,52 @@
+<div class="flex w-full justify-center">
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V99"
+    class="menu-v99 relative flex w-max items-center gap-2 p-1"
+  >
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="pointer-events-none absolute top-0 left-0 bg-white opacity-0 transition-[transform,width,height,opacity,clip-path] duration-300 ease-out"
+    ></span>
+    <button data-active="true" type="button" class="menu-v99-item menu-v99-a">Home</button>
+    <button type="button" class="menu-v99-item menu-v99-b">Studio</button>
+    <button type="button" class="menu-v99-item menu-v99-c">Soluzioni Energetiche</button>
+    <button type="button" class="menu-v99-item menu-v99-d">Lavori</button>
+    <button type="button" class="menu-v99-item menu-v99-e">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v99-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.6rem 1.1rem;
+    background: rgb(255 255 255 / 0.06);
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.7);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v99-a {
+    clip-path: polygon(0 0, calc(100% - 0.6rem) 0, 100% 50%, calc(100% - 0.6rem) 100%, 0 100%);
+  }
+
+  .menu-v99-b {
+    clip-path: polygon(0.6rem 0, 100% 0, calc(100% - 0.6rem) 100%, 0 100%);
+  }
+
+  .menu-v99-c {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 0.8rem) 50%, 100% 100%, 0 100%, 0.8rem 50%);
+  }
+
+  .menu-v99-d {
+    clip-path: polygon(0.6rem 0, 100% 0, 100% 100%, 0 100%, 0.6rem 50%);
+  }
+
+  .menu-v99-e {
+    clip-path: polygon(0 0, calc(100% - 0.6rem) 0, 100% 100%, 0 100%);
+  }
+</style>

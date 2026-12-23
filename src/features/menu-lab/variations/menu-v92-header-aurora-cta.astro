@@ -1,0 +1,94 @@
+<div class="menu-v92-stage relative flex w-full justify-center">
+  <header class="menu-v92 relative flex w-full items-center justify-between gap-4 rounded-full border border-white/20 px-3 py-2 backdrop-blur-xl">
+    <a href="/" class="flex shrink-0 items-center gap-2 pl-2" aria-label="Orbita Studio">
+      <span class="menu-v92-mark" aria-hidden="true"></span>
+      <span class="font-oswald text-sm font-semibold tracking-[0.18em] uppercase">Orbita</span>
+    </a>
+    <nav
+      data-menu-nav
+      data-tab-follow
+      aria-label="Menu V92"
+      class="menu-v92-nav relative flex w-max items-center gap-1 rounded-full bg-white/[0.06] p-1"
+    >
+      <span
+        data-tab-indicator
+        aria-hidden="true"
+        class="menu-v92-thumb pointer-events-none absolute top-0 left-0 rounded-full opacity-0 transition-[transform,width,height,opacity] duration-300"
+      ></span>
+      <button data-active="true" type="button" class="menu-v92-item">Home</button>
+      <button type="button" class="menu-v92-item">Servizi</button>
+      <button type="button" class="menu-v92-item">Progetti</button>
+      <button type="button" class="menu-v92-item">Contatti</button>
+    </nav>
+    <a href="/" class="menu-v92-cta shrink-0 rounded-full px-4 py-2 font-montserrat text-[11px] font-medium whitespace-nowrap text-white">
+      Richiedi Consulenza
+    </a>
+  </header>
+</div>
+
+<style>
+  .menu-v92-stage {
+    isolation: isolate;
+  }
+
+  .menu-v92-stage::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 24rem;
+    height: 5rem;
+    border-radius: 9999px;
+    background: conic-gradient(from 0deg, #3b82f6, #a855f7, #ec4899, #f97316, #3b82f6);
+    filter: blur(32px);
+    opacity: 0.6;
+    animation: v92-aurora 10s linear infinite;
+  }
+
+  .menu-v92 {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      0 12px 30px rgb(0 0 0 / 0.35);
+  }
+
+  .menu-v92-mark {
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1.5px solid rgb(255 255 255 / 0.9);
+    border-radius: 9999px;
+  }
+
+  .menu-v92-thumb {
+    background: linear-gradient(120deg, rgb(96 165 250 / 0.45), rgb(232 121 249 / 0.4));
+    backdrop-filter: blur(10px) saturate(200%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.6),
+      inset 0 0 0 1px rgb(255 255 255 / 0.3);
+  }
+
+  .menu-v92-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.45rem 0.9rem;
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.7);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v92-item[data-active='true'],
+  .menu-v92-item[data-current='true'] {
+    color: #ffffff !important;
+  }
+
+  .menu-v92-cta {
+    background: linear-gradient(120deg, rgb(59 130 246 / 0.5), rgb(236 72 153 / 0.45));
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.25);
+  }
+
+  @keyframes v92-aurora {
+    to {
+      rotate: 360deg;
+    }
+  }
+</style>

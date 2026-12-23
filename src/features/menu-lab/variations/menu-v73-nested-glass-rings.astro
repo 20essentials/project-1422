@@ -1,0 +1,60 @@
+<div class="flex w-full justify-center">
+  <div class="menu-v73-shell rounded-full p-2">
+    <nav
+      data-menu-nav
+      data-tab-follow
+      aria-label="Menu V73"
+      class="menu-v73 relative flex w-max items-center gap-1 rounded-full border border-white/25 p-1.5"
+    >
+      <span
+        data-tab-indicator
+        aria-hidden="true"
+        class="menu-v73-thumb pointer-events-none absolute top-0 left-0 rounded-full opacity-0 transition-[transform,width,height,opacity] duration-300"
+      ></span>
+      <button data-active="true" type="button" class="menu-v73-item">Home</button>
+      <button type="button" class="menu-v73-item">Studio</button>
+      <button type="button" class="menu-v73-item">Lavori</button>
+      <button type="button" class="menu-v73-item">Contatti</button>
+    </nav>
+  </div>
+</div>
+
+<style>
+  .menu-v73-shell {
+    background: rgb(255 255 255 / 0.05);
+    border: 1px dotted rgb(255 255 255 / 0.28);
+    backdrop-filter: blur(8px) saturate(150%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      0 12px 32px rgb(0 0 0 / 0.35);
+  }
+
+  .menu-v73 {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.03));
+    backdrop-filter: blur(14px) saturate(180%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  }
+
+  .menu-v73-thumb {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.1));
+    backdrop-filter: blur(8px) saturate(200%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.8),
+      inset 0 0 0 1px rgb(255 255 255 / 0.35);
+  }
+
+  .menu-v73-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.45rem 1.05rem;
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.68);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v73-item[data-active='true'],
+  .menu-v73-item[data-current='true'] {
+    color: #ffffff !important;
+  }
+</style>

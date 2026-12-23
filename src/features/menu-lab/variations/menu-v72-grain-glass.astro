@@ -1,0 +1,76 @@
+<div class="flex w-full justify-center">
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V72"
+    class="menu-v72 relative flex w-max items-center gap-1 rounded-full border border-white/20 p-1.5"
+  >
+    <svg aria-hidden="true" class="menu-v72-filter" width="0" height="0">
+      <filter id="v72-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+    </svg>
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="menu-v72-thumb pointer-events-none absolute top-0 left-0 rounded-full opacity-0 transition-[transform,width,height,opacity] duration-300"
+    ></span>
+    <button data-active="true" type="button" class="menu-v72-item">Home</button>
+    <button type="button" class="menu-v72-item">Studio</button>
+    <button type="button" class="menu-v72-item">Lavori</button>
+    <button type="button" class="menu-v72-item">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v72 {
+    background: rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(16px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      0 8px 24px rgb(0 0 0 / 0.3);
+    isolation: isolate;
+  }
+
+  .menu-v72::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    background: #ffffff;
+    filter: url(#v72-grain);
+    opacity: 0.1;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  .menu-v72-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .menu-v72-thumb {
+    background: rgb(255 255 255 / 0.2);
+    backdrop-filter: blur(8px) saturate(180%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  }
+
+  .menu-v72-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.5rem 1.1rem;
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.68);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v72-item[data-active='true'],
+  .menu-v72-item[data-current='true'] {
+    color: #ffffff !important;
+  }
+</style>

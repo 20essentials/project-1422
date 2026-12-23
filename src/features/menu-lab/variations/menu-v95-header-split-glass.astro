@@ -1,0 +1,61 @@
+<div class="flex w-full justify-center">
+  <header class="menu-v95 flex w-full items-center justify-between gap-4 rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-2.5 backdrop-blur-xl">
+    <a href="/" class="flex shrink-0 items-center gap-2 pr-4" aria-label="Orbita Studio">
+      <span class="menu-v95-mark" aria-hidden="true"></span>
+      <span class="font-oswald text-sm font-semibold tracking-[0.18em] uppercase">Orbita</span>
+    </a>
+    <nav
+      data-menu-nav
+      data-tab-follow
+      aria-label="Menu V95"
+      class="menu-v95-nav relative flex w-max items-center gap-1 border-x border-white/15 px-4"
+    >
+      <span
+        data-tab-indicator
+        aria-hidden="true"
+        class="menu-v95-thumb pointer-events-none absolute top-0 left-0 rounded-full opacity-0 transition-[transform,width,height,opacity] duration-300"
+      ></span>
+      <button data-active="true" type="button" class="menu-v95-item">Home</button>
+      <button type="button" class="menu-v95-item">Servizi</button>
+      <button type="button" class="menu-v95-item">Progetti</button>
+      <button type="button" class="menu-v95-item">Contatti</button>
+    </nav>
+    <a
+      href="/"
+      class="shrink-0 pl-4 font-montserrat text-[11px] font-medium whitespace-nowrap text-white/85 underline decoration-dotted underline-offset-4 transition-colors duration-300 hover:text-white"
+    >
+      Richiedi Consulenza →
+    </a>
+  </header>
+</div>
+
+<style>
+  .menu-v95-mark {
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1.5px solid rgb(255 255 255 / 0.85);
+    border-radius: 9999px;
+    box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.45);
+  }
+
+  .menu-v95-thumb {
+    background: rgb(255 255 255 / 0.14);
+    backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
+  }
+
+  .menu-v95-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.45rem 0.9rem;
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.65);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v95-item[data-active='true'],
+  .menu-v95-item[data-current='true'] {
+    color: #ffffff !important;
+  }
+</style>

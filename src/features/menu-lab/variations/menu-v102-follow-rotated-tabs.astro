@@ -1,0 +1,33 @@
+<div class="flex w-full justify-center">
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V102"
+    class="menu-v102 relative flex w-max items-center gap-3 p-3"
+  >
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="pointer-events-none absolute top-0 left-0 bg-white opacity-0 transition-[transform,width,height,opacity,rotate,corner-shape,border-radius] duration-300 ease-out"
+    ></span>
+    <button data-active="true" type="button" class="menu-v102-item" style="rotate: -6deg">Home</button>
+    <button type="button" class="menu-v102-item" style="rotate: -3deg; corner-shape: squircle; border-radius: 10px">Servizi</button>
+    <button type="button" class="menu-v102-item" style="rotate: 0deg; corner-shape: round; border-radius: 9999px">Soluzioni Energetiche</button>
+    <button type="button" class="menu-v102-item" style="rotate: 3deg; corner-shape: scoop; border-radius: 10px">Lavori</button>
+    <button type="button" class="menu-v102-item" style="rotate: 6deg">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v102-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.55rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    border-radius: 8px;
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.7);
+    transition: color 0.25s ease;
+  }
+</style>

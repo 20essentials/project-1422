@@ -1,0 +1,62 @@
+<div class="flex w-full justify-center">
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V79"
+    class="menu-v79 relative flex w-max items-center gap-1 rounded-full bg-white/[0.03] p-1.5"
+  >
+    <svg aria-hidden="true" class="menu-v79-outline" preserveAspectRatio="none">
+      <rect class="menu-v79-rect" />
+    </svg>
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="pointer-events-none absolute top-0 left-0 rounded-full bg-white opacity-0 transition-[transform,width,height,opacity] duration-300"
+    ></span>
+    <button data-active="true" type="button" class="menu-v79-item">Home</button>
+    <button type="button" class="menu-v79-item">Studio</button>
+    <button type="button" class="menu-v79-item">Lavori</button>
+    <button type="button" class="menu-v79-item">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v79-outline {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .menu-v79-rect {
+    x: 1px;
+    y: 1px;
+    width: calc(100% - 2px);
+    height: calc(100% - 2px);
+    rx: 20px;
+    ry: 20px;
+    fill: none;
+    stroke: rgb(255 255 255 / 0.6);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 2;
+    animation: v79-march 1s linear infinite;
+  }
+
+  .menu-v79-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.5rem 1.1rem;
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.65);
+    transition: color 0.25s ease;
+  }
+
+  @keyframes v79-march {
+    to {
+      stroke-dashoffset: -10;
+    }
+  }
+</style>

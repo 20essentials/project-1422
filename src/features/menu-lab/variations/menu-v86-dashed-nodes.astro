@@ -1,0 +1,59 @@
+<div class="flex w-full justify-center">
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V86"
+    class="menu-v86 relative flex w-max items-center justify-between gap-6 px-1"
+  >
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="menu-v86-thumb pointer-events-none absolute top-0 left-0 rounded-full border-[1.5px] border-dashed border-white/85 opacity-0 transition-[transform,width,height,opacity] duration-300"
+    ></span>
+    <button data-active="true" type="button" class="menu-v86-node" title="Home">HM</button>
+    <button type="button" class="menu-v86-node" title="Studio">ST</button>
+    <button type="button" class="menu-v86-node" title="Soluzioni">SL</button>
+    <button type="button" class="menu-v86-node" title="Lavori">LV</button>
+    <button type="button" class="menu-v86-node" title="Contatti">CT</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v86::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 1.4rem;
+    right: 1.4rem;
+    height: 0;
+    border-top: 1.5px dashed rgb(255 255 255 / 0.35);
+    pointer-events: none;
+  }
+
+  .menu-v86-thumb {
+    background: rgb(255 255 255 / 0.14);
+    backdrop-filter: blur(8px);
+  }
+
+  .menu-v86-node {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    background: #0a0a0a;
+    font-family: var(--orbita-font-display);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: rgb(255 255 255 / 0.7);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v86-node[data-active='true'],
+  .menu-v86-node[data-current='true'] {
+    color: #ffffff !important;
+  }
+</style>

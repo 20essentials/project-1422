@@ -1,0 +1,44 @@
+<div class="flex w-full justify-center">
+  <header class="menu-v90 flex w-full items-center justify-between gap-4">
+    <a href="/" class="flex shrink-0 items-center gap-2" aria-label="Orbita Studio">
+      <span class="font-oswald text-base font-semibold tracking-[0.2em] uppercase">Orbita</span>
+      <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
+    </a>
+    <nav
+      data-menu-nav
+      data-tab-follow
+      aria-label="Menu V90"
+      class="menu-v90-nav relative flex w-max items-center gap-3"
+    >
+      <span
+        data-tab-indicator
+        aria-hidden="true"
+        class="pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full bg-white opacity-0 transition-[transform,width,height,opacity] duration-300"
+      ></span>
+      <button data-active="true" type="button" class="menu-v90-item">Home</button>
+      <button type="button" class="menu-v90-item">Servizi</button>
+      <button type="button" class="menu-v90-item">Progetti</button>
+      <button type="button" class="menu-v90-item">News</button>
+      <button type="button" class="menu-v90-item">Contatti</button>
+    </nav>
+    <a
+      href="/"
+      class="shrink-0 rounded-full border border-white/25 px-4 py-2 font-montserrat text-[11px] whitespace-nowrap text-white/85 transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
+    >
+      Richiedi Consulenza
+    </a>
+  </header>
+</div>
+
+<style>
+  .menu-v90-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.45rem 0.25rem 0.65rem;
+    border-bottom: 1.5px dotted rgb(255 255 255 / 0.4);
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.65);
+    transition: color 0.25s ease;
+  }
+</style>

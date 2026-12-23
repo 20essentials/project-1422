@@ -1,0 +1,96 @@
+<div class="flex w-full justify-center">
+  <header class="menu-v94 flex w-full items-center justify-between gap-4">
+    <a href="/" class="flex shrink-0 items-center gap-2" aria-label="Orbita Studio">
+      <span class="menu-v94-mark" aria-hidden="true"></span>
+      <span class="font-oswald text-sm font-semibold tracking-[0.18em] uppercase">Orbita</span>
+    </a>
+    <nav
+      data-menu-nav
+      data-tab-follow
+      aria-label="Menu V94"
+      class="menu-v94-nav relative flex w-max items-center gap-1 p-1"
+    >
+      <span
+        data-tab-indicator
+        aria-hidden="true"
+        class="pointer-events-none absolute top-0 left-0 bg-white opacity-0 transition-[transform,width,height,opacity,border-shape,corner-shape] duration-300 ease-out"
+      ></span>
+      <button data-active="true" type="button" class="menu-v94-item menu-v94-chevron">Home</button>
+      <button type="button" class="menu-v94-item menu-v94-pill">Servizi</button>
+      <button type="button" class="menu-v94-item menu-v94-notch">Progetti</button>
+      <button type="button" class="menu-v94-item menu-v94-squircle">News</button>
+      <button type="button" class="menu-v94-item menu-v94-hex">Contatti</button>
+    </nav>
+    <a
+      href="/"
+      class="shrink-0 rounded-lg border border-white/25 bg-white/[0.08] px-4 py-2 font-montserrat text-[11px] whitespace-nowrap text-white/90 transition-colors duration-300 hover:bg-white hover:text-black"
+    >
+      Richiedi Consulenza
+    </a>
+  </header>
+</div>
+
+<style>
+  .menu-v94-mark {
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1.5px solid rgb(255 255 255 / 0.85);
+    corner-shape: squircle;
+  }
+
+  .menu-v94-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.5rem 1.05rem;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    border-radius: 8px;
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.65);
+    transition: color 0.25s ease;
+  }
+
+  @supports (border-shape: circle()) {
+    .menu-v94-item {
+      border-radius: 0;
+    }
+
+    .menu-v94-chevron {
+      border-shape: shape(
+        from top left,
+        hline to calc(100% - 0.6rem),
+        line to right center,
+        line to calc(100% - 0.6rem) bottom,
+        hline to left,
+        close
+      );
+      padding-right: 1.5rem;
+    }
+
+    .menu-v94-pill {
+      border-shape: inset(0 round 9999px);
+    }
+
+    .menu-v94-notch {
+      border-shape: shape(
+        from left top,
+        line to 0.6rem center,
+        line to left bottom,
+        hline to right,
+        vline to top,
+        close
+      );
+      padding-left: 1.5rem;
+    }
+
+    .menu-v94-squircle {
+      border-shape: inset(0 round 22%);
+    }
+
+    .menu-v94-hex {
+      border-shape: polygon(12% 0, 88% 0, 100% 50%, 88% 100%, 12% 100%, 0 50%);
+      padding-left: 1.3rem;
+      padding-right: 1.3rem;
+    }
+  }
+</style>
