@@ -10,12 +10,7 @@
  * La caja se mide con offsetLeft/Top/Width/Height para no deformar el indicador
  * cuando el botón usa rotate o scale (getBoundingClientRect devuelve el AABB).
  */
-export const initMenuLab = (): void => {
-  if (typeof window === 'undefined') return;
-  const root = document.querySelector<HTMLElement>('[data-menu-lab]');
-  if (!root) return;
-
-  const GEOMETRY_PROPS: Record<string, string> = {
+const GEOMETRY_PROPS: Record<string, string> = {
     'border-shape': 'none',
     'corner-shape': 'round',
     'border-radius': '0px',
@@ -85,8 +80,16 @@ export const initMenuLab = (): void => {
   };
 
   const syncResizers = new Map<HTMLElement, () => void>();
+  const initializedNavs = new WeakSet<HTMLElement>();
+
+  export const initMenuNavs = (root: ParentNode): void => {
+    root.querySelectorAll<HTMLElement>('nav[data-menu-nav]').forEach((nav) => {
+      if (!initializedNavs.has(nav)) initNav(nav);
+    });
+  };
 
   const initNav = (nav: HTMLElement) => {
+    initializedNavs.add(nav);
     const buttons = Array.from(nav.querySelectorAll<HTMLButtonElement>(':scope > button')).filter(
       (button) => !button.querySelector('svg'),
     );
@@ -214,6 +217,11 @@ export const initMenuLab = (): void => {
     requestAnimationFrame(() => place(selected));
   };
 
+export const initMenuLab = (): void => {
+  if (typeof window === 'undefined') return;
+  const root = document.querySelector<HTMLElement>('[data-menu-lab]');
+  if (!root) return;
+
   const initialized = new WeakSet<HTMLElement>();
   const cards = root.querySelectorAll<HTMLElement>('[data-menu-card]');
 
@@ -223,6 +231,7 @@ export const initMenuLab = (): void => {
         const card = entry.target as HTMLElement;
         if (entry.isIntersecting) {
           delete card.dataset.outView;
+          card.dispatchEvent(new Event('menu-card-visible', { bubbles: true }));
           if (!initialized.has(card)) {
             initialized.add(card);
             card.querySelectorAll<HTMLElement>('nav[data-menu-nav]').forEach(initNav);

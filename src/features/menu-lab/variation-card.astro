@@ -8,15 +8,27 @@ interface Props {
 const { number, title, description } = Astro.props;
 ---
 
-<section class="overflow-hidden rounded-3xl border border-white/10" data-menu-card>
+<section class="overflow-hidden rounded-3xl border border-white/10" data-menu-card data-variation={number}>
   <div class="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3 md:px-7">
     <div class="flex items-center gap-3">
       <span class="font-oswald text-sm tracking-[0.2em] text-white/40">{number}</span>
       <h2 class="font-montserrat text-sm font-medium">{title}</h2>
     </div>
-    <p class="hidden font-montserrat text-xs text-white/40 sm:block">{description}</p>
+    <div class="flex items-center gap-3 md:gap-5">
+      <p class="hidden font-montserrat text-xs text-white/40 sm:block">{description}</p>
+      <button
+        type="button"
+        data-preview-trigger
+        data-variation={number}
+        aria-label={`Preview ${number} ${title}`}
+        class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-3 py-1.5 font-montserrat text-[11px] text-white/80 transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
+      >
+        Preview <span aria-hidden="true">↗</span>
+      </button>
+    </div>
   </div>
   <div
+    data-menu-stage
     class="flex min-h-44 items-center bg-[radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.07),transparent_45%),linear-gradient(180deg,#080808,#000)] px-4 py-8 md:px-10"
   >
     <slot />

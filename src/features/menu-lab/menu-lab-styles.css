@@ -28,3 +28,100 @@
 [data-menu-lab] [data-tab-follow] button[data-active='true'] {
   color: #000;
 }
+
+[data-menu-lab] [data-viewport-toggle][aria-pressed='true'] {
+  background: #ffffff;
+  color: #000000;
+}
+
+[data-menu-card] [data-menu-stage] > * {
+  zoom: var(--fit-scale, 1);
+}
+
+[data-menu-lab][data-viewport='mobile'] [data-menu-stage] > * {
+  flex-shrink: 0;
+}
+
+[data-menu-lab][data-viewport='mobile'] main.container {
+  max-width: 430px;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+[data-menu-lab][data-viewport='mobile'] [data-menu-stage] {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+[data-menu-lab][data-viewport='mobile'] [data-menu-card] .hidden[class*='md:flex'],
+[data-menu-lab][data-viewport='mobile'] [data-menu-card] .hidden[class*='sm:block'],
+[data-menu-lab][data-viewport='mobile'] [data-menu-card] .hidden[class*='sm:inline-flex'] {
+  display: none !important;
+}
+
+[data-menu-preview] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+[data-menu-preview][data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.menu-preview-bg {
+  background-image: var(--menu-preview-bg);
+  background-size: cover;
+  background-position: center;
+}
+
+.menu-preview-scrim {
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.1) 40%, rgb(0 0 0 / 0.3));
+}
+
+[data-menu-lab][data-viewport='mobile'] .menu-preview-frame {
+  max-width: 430px;
+}
+
+[data-menu-preview][data-placement='top-center'] .menu-preview-anchor {
+  top: 18vh;
+  left: 50%;
+  translate: -50% 0;
+}
+
+[data-menu-preview][data-placement='center'] .menu-preview-anchor {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+[data-menu-preview][data-placement='bottom-center'] .menu-preview-anchor {
+  bottom: 14vh;
+  left: 50%;
+  translate: -50% 0;
+}
+
+[data-menu-preview][data-placement='bottom-right'] .menu-preview-anchor {
+  bottom: 12vh;
+  right: 5%;
+}
+
+[data-menu-preview][data-placement='top-right'] .menu-preview-anchor {
+  top: 18vh;
+  right: 5%;
+}
+
+.menu-preview-slot {
+  width: max-content;
+  zoom: var(--preview-scale, 1);
+}
+
+@media (max-width: 640px) {
+  [data-menu-preview][data-placement='bottom-right'] .menu-preview-anchor,
+  [data-menu-preview][data-placement='top-right'] .menu-preview-anchor {
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+  }
+}

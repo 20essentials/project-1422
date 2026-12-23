@@ -11,10 +11,11 @@ Metodología:
   - pintura visible (background-color con alpha > 0.02, background-image, borde o box-shadow),
   - opacidad > 0.9,
   - ancho/alto finales iguales a `offsetWidth`/`offsetHeight` del botón (sin esperar a la transición),
-  - `border-shape`, `clip-path` y `rotate` sincronizados con el botón (rotate sobre el valor final inline, sin esperar la transición),
+  - `border-shape`, `clip-path` y `rotate` sincronizados con el botón cuando el botón define forma (rotate sobre el valor final inline, sin esperar la transición),
   - ausencia de indicador solo si el botón no pinta fondo.
 - Prueba `click` + `pointerleave`: `data-active` se mueve y el indicador vuelve al ancho del activo.
 - Verifica estructura de headers (logo anchor + CTA), `content-visibility: auto`, `contain-intrinsic-size`, estado `data-out-view` / pausa de animaciones fuera de pantalla, overflow horizontal y errores de consola/página.
+- Verifica el scaffolding compartido de Preview: un botón por tarjeta, una sola sección 100vw×100vh, precarga `fondo.avif` en `requestIdleCallback`, apertura por variación con clon del menú y tab-follow activo, cierre, y segmented toggle desktop/mobile sin overflow.
 - Guarda capturas de hasta 10 fallos en `.tmp/menu-variations-audit/` y append-ea el resultado aquí.
 ## 2026-12-23T13:16:19.698Z — FAIL
 - Command: `node src/tests/menu-variations-audit.mjs` (Playwright Chromium, astro preview :4399)
@@ -37,5 +38,41 @@ Metodología:
 - Checks: hover pointerenter on every visible tab, click selection + pointerleave reset, indicator paint/opacity/size/shape/rotate sync, header logo+CTA structure, content-visibility + IntersectionObserver off-screen gating + animation pause, console/page errors, horizontal overflow
 - Stats: {"cards":106,"navs":105,"buttons":503,"indicators":423,"hovers":503,"clicks":105,"headersWithLogoCta":11}
 - Optimization: {"contentVisibility":"auto","containIntrinsicSize":"auto 222px","outView":101,"inView":5,"pausedOutView":"paused","horizontalOverflow":false}
+- Issues: 0
+- Errors: 0
+## 2026-12-23T13:29:01.073Z — FAIL
+- Command: `node src/tests/menu-variations-audit.mjs` (Playwright Chromium, astro preview :4399)
+- Checks: hover pointerenter on every visible tab, click selection + pointerleave reset, indicator paint/opacity/size/shape/rotate sync, header logo+CTA structure, content-visibility + IntersectionObserver off-screen gating + animation pause, console/page errors, horizontal overflow
+- Stats: {"cards":122,"navs":121,"buttons":569,"indicators":489,"hovers":569,"clicks":121,"headersWithLogoCta":12}
+- Optimization: {"contentVisibility":"auto","containIntrinsicSize":"auto 222px","outView":117,"inView":5,"pausedOutView":"paused","horizontalOverflow":false}
+- Issues: 8
+  - {"check":"hover-follow","number":"V109","text":"Home","painted":true,"wOk":true,"hOk":true,"opacityOk":true,"shapeOk":false,"rotateOk":true,"indW":"69px","btnW":69,"indH":"34px","btnH":34,"bg":"rgba(187, 187, 188, 0.38)"}
+  - {"check":"hover-follow","number":"V109","text":"Studio","painted":true,"wOk":true,"hOk":true,"opacityOk":true,"shapeOk":false,"rotateOk":true,"indW":"71px","btnW":71,"indH":"34px","btnH":34,"bg":"rgba(187, 187, 188, 0.38)"}
+  - {"check":"hover-follow","number":"V109","text":"Lavori","painted":true,"wOk":true,"hOk":true,"opacityOk":true,"shapeOk":false,"rotateOk":true,"indW":"68px","btnW":68,"indH":"34px","btnH":34,"bg":"rgba(187, 187, 188, 0.38)"}
+  - {"check":"hover-follow","number":"V109","text":"Contatti","painted":true,"wOk":true,"hOk":true,"opacityOk":true,"shapeOk":false,"rotateOk":true,"indW":"80px","btnW":80,"indH":"34px","btnH":34,"bg":"rgba(187, 187, 188, 0.38)"}
+  - {"check":"hover-follow","number":"V112","text":"ARMERIA","painted":true,"wOk":true,"hOk":true,"opacityOk":true,"shapeOk":false,"rotateOk":true,"indW":"78px","btnW":78,"indH":"34px","btnH":34,"bg":"rgba(187, 187, 188, 0.4)"}
+  - {"check":"hover-follow","number":"V112","text":"EQUIP","painted":true,"wOk":true,"hOk":true,"opacityOk":true,"shapeOk":false,"rotateOk":true,"indW":"63px","btnW":63,"indH":"34px","btnH":34,"bg":"rgba(187, 187, 188, 0.4)"}
+  - {"check":"hover-follow","number":"V112","text":"STATO","painted":true,"wOk":true,"hOk":true,"opacityOk":true,"shapeOk":false,"rotateOk":true,"indW":"63px","btnW":63,"indH":"34px","btnH":34,"bg":"rgba(187, 187, 188, 0.4)"}
+  - {"check":"hover-follow","number":"V112","text":"CODEX","painted":true,"wOk":true,"hOk":true,"opacityOk":true,"shapeOk":false,"rotateOk":true,"indW":"66px","btnW":66,"indH":"34px","btnH":34,"bg":"rgba(187, 187, 188, 0.4)"}
+- Errors: 0
+## 2026-12-23T13:30:11.612Z — PASS
+- Command: `node src/tests/menu-variations-audit.mjs` (Playwright Chromium, astro preview :4399)
+- Checks: hover pointerenter on every visible tab, click selection + pointerleave reset, indicator paint/opacity/size/shape/rotate sync, header logo+CTA structure, content-visibility + IntersectionObserver off-screen gating + animation pause, console/page errors, horizontal overflow
+- Stats: {"cards":122,"navs":121,"buttons":569,"indicators":489,"hovers":569,"clicks":121,"headersWithLogoCta":12}
+- Optimization: {"contentVisibility":"auto","containIntrinsicSize":"auto 222px","outView":117,"inView":5,"pausedOutView":"paused","horizontalOverflow":false}
+- Issues: 0
+- Errors: 0
+## 2026-12-23T14:07:55.378Z — PASS
+- Command: `node src/tests/menu-variations-audit.mjs` (Playwright Chromium, astro preview :4399)
+- Checks: hover pointerenter on every visible tab, click selection + pointerleave reset, indicator paint/opacity/size/shape/rotate sync, header logo+CTA structure, content-visibility + IntersectionObserver off-screen gating + animation pause, console/page errors, horizontal overflow
+- Stats: {"cards":122,"navs":121,"buttons":569,"indicators":489,"hovers":569,"clicks":121,"headersWithLogoCta":12}
+- Optimization: {"contentVisibility":"auto","containIntrinsicSize":"auto 222px","outView":117,"inView":5,"pausedOutView":"paused","horizontalOverflow":false}
+- Issues: 0
+- Errors: 0
+## 2026-12-23T14:10:07.755Z — PASS
+- Command: `node src/tests/menu-variations-audit.mjs` (Playwright Chromium, astro preview :4399)
+- Checks: hover pointerenter on every visible tab, click selection + pointerleave reset, indicator paint/opacity/size/shape/rotate sync, header logo+CTA structure, content-visibility + IntersectionObserver off-screen gating + animation pause, console/page errors, horizontal overflow
+- Stats: {"cards":122,"navs":121,"buttons":569,"indicators":489,"hovers":569,"clicks":121,"headersWithLogoCta":12,"previewTriggers":122}
+- Optimization: {"contentVisibility":"auto","containIntrinsicSize":"auto 222px","outView":117,"inView":5,"pausedOutView":"paused","horizontalOverflow":false}
 - Issues: 0
 - Errors: 0

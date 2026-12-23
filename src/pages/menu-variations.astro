@@ -13,7 +13,7 @@ import { MENU_VARIATIONS } from '@/features/menu-lab/menu-lab-catalog';
     <title>Orbita Studio — Menu Variations</title>
   </head>
   <body class="min-h-screen bg-black text-white antialiased">
-    <div data-menu-lab class="min-h-screen">
+    <div data-menu-lab class="min-h-screen" data-viewport="desktop">
       <div
         class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_20%_10%,rgba(255,255,255,0.08),transparent_40%),radial-gradient(circle_at_80%_90%,rgba(255,255,255,0.04),transparent_45%)]"
       >
@@ -29,13 +29,37 @@ import { MENU_VARIATIONS } from '@/features/menu-lab/menu-lab-catalog';
               {MENU_VARIATIONS.length} variazioni<br /><span class="text-outline">header / menu</span>
             </h1>
           </div>
-          <a
-            href="/"
-            class="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 font-montserrat text-sm text-white/70 transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
-          >
-            <span aria-hidden="true">←</span>
-            Torna al sito
-          </a>
+          <div class="flex flex-wrap items-center gap-3">
+            <div
+              class="inline-flex rounded-full border border-white/15 bg-white/[0.04] p-1"
+              role="group"
+              aria-label="Viewport"
+            >
+              <button
+                type="button"
+                data-viewport-toggle="desktop"
+                aria-pressed="true"
+                class="rounded-full px-4 py-1.5 font-montserrat text-xs text-white/60 transition-colors duration-300"
+              >
+                Desktop
+              </button>
+              <button
+                type="button"
+                data-viewport-toggle="mobile"
+                aria-pressed="false"
+                class="rounded-full px-4 py-1.5 font-montserrat text-xs text-white/60 transition-colors duration-300"
+              >
+                Mobile
+              </button>
+            </div>
+            <a
+              href="/"
+              class="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 font-montserrat text-sm text-white/70 transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
+            >
+              <span aria-hidden="true">←</span>
+              Torna al sito
+            </a>
+          </div>
         </header>
 
         <div class="flex flex-col gap-10">
@@ -48,12 +72,47 @@ import { MENU_VARIATIONS } from '@/features/menu-lab/menu-lab-catalog';
           }
         </div>
       </main>
+
+      <section
+        data-menu-preview
+        data-open="false"
+        data-placement="center"
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu preview"
+        class="menu-preview fixed inset-0 z-50 h-screen h-[100dvh] w-full overflow-hidden"
+      >
+        <div data-menu-preview-bg class="menu-preview-bg absolute inset-0" aria-hidden="true"></div>
+        <div class="menu-preview-scrim pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div class="menu-preview-bar absolute top-0 right-0 left-0 z-20 flex items-center justify-between gap-4 px-5 py-4 md:px-8">
+          <span
+            data-menu-preview-label
+            class="font-oswald text-xs tracking-[0.2em] text-white uppercase drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]"
+          ></span>
+          <button
+            type="button"
+            data-preview-close
+            aria-label="Chiudi anteprima"
+            class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/40 px-4 py-2 font-montserrat text-xs text-white backdrop-blur-md transition-colors duration-300 hover:bg-white hover:text-black"
+          >
+            Chiudi <span aria-hidden="true">✕</span>
+          </button>
+        </div>
+        <div data-menu-preview-frame class="menu-preview-frame relative mx-auto h-full w-full">
+          <div data-menu-preview-anchor class="menu-preview-anchor absolute">
+            <div data-menu-preview-slot class="menu-preview-slot"></div>
+          </div>
+        </div>
+      </section>
     </div>
 
     <script>
       import { initMenuLab } from '@/features/menu-lab/menu-lab-interactions';
+      import { initMenuPreview } from '@/features/menu-lab/menu-lab-preview';
 
       initMenuLab();
+      initMenuPreview();
     </script>
   </body>
 </html>

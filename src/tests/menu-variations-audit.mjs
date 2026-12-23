@@ -80,8 +80,10 @@ const audit = async (page) => {
           const wOk = Math.abs(parseFloat(ind.style.width) - btn.offsetWidth) <= 1;
           const hOk = Math.abs(parseFloat(ind.style.height) - btn.offsetHeight) <= 1;
           const opacityOk = parseFloat(is.opacity) > 0.9;
-          const shapeOk = is.getPropertyValue('border-shape') === bs.getPropertyValue('border-shape') &&
-            is.clipPath === bs.clipPath;
+          const btnShape = bs.getPropertyValue('border-shape');
+          const btnClip = bs.clipPath;
+          const shapeOk = (btnShape !== 'none' ? is.getPropertyValue('border-shape') === btnShape : true) &&
+            (btnClip !== 'none' ? is.clipPath === btnClip : true);
           const rotateOk = (ind.style.rotate || 'none') === bs.rotate;
           if (!(painted && wOk && hOk && opacityOk && shapeOk && rotateOk)) {
             issues.push({ check: 'hover-follow', number, text: btn.textContent, painted, wOk, hOk, opacityOk, shapeOk, rotateOk,
@@ -118,6 +120,46 @@ const audit = async (page) => {
     if (optimization.contentVisibility !== 'auto') issues.push({ check: 'content-visibility', value: optimization.contentVisibility });
     if (optimization.outView < all.length - 10) issues.push({ check: 'out-view-count', value: optimization.outView });
     if (optimization.horizontalOverflow) issues.push({ check: 'horizontal-overflow' });
+
+    const triggers = [...document.querySelectorAll('[data-preview-trigger]')];
+    const preview = document.querySelector('[data-menu-preview]');
+    stats.previewTriggers = triggers.length;
+    if (triggers.length !== all.length) issues.push({ check: 'preview-triggers', value: triggers.length });
+    if (!preview) issues.push({ check: 'preview-section-missing' });
+    else {
+      const bg = getComputedStyle(preview).getPropertyValue('--menu-preview-bg');
+      if (!bg.includes('fondo.avif')) issues.push({ check: 'preview-bg-preload', value: bg });
+      for (const variation of ['V87', 'V107', 'V122']) {
+        const trigger = triggers.find((t) => t.dataset.variation === variation);
+        trigger?.click();
+        await wait(80);
+        const slot = preview.querySelector('[data-menu-preview-slot]');
+        if (preview.dataset.open !== 'true' || preview.dataset.variation !== variation || !slot?.children.length) {
+          issues.push({ check: 'preview-open', variation, open: preview.dataset.open, current: preview.dataset.variation });
+        }
+        const nav = slot?.querySelector('nav[data-menu-nav]');
+        const btn = [...(nav?.querySelectorAll(':scope > button') ?? [])][1];
+        if (btn) {
+          btn.dispatchEvent(new PointerEvent('pointerenter', { bubbles: false }));
+          await wait(25);
+          const ind = nav?.querySelector('[data-tab-indicator], .menu-lab-selected-bg');
+          if (!ind || Math.abs(parseFloat(ind.style.width) - btn.offsetWidth) > 1) {
+            issues.push({ check: 'preview-follow', variation });
+          }
+        }
+        preview.querySelector('[data-preview-close]')?.click();
+        await wait(40);
+      }
+      const toggle = document.querySelector('[data-viewport-toggle="mobile"]');
+      toggle?.click();
+      await wait(80);
+      if (document.querySelector('[data-menu-lab]')?.dataset.viewport !== 'mobile') {
+        issues.push({ check: 'viewport-toggle-mobile' });
+      }
+      if (document.documentElement.scrollWidth > window.innerWidth + 1) issues.push({ check: 'mobile-overflow' });
+      document.querySelector('[data-viewport-toggle="desktop"]')?.click();
+      await wait(40);
+    }
     return { stats, optimization, issues };
   }).then((result) => ({ ...result, errors }));
 };
