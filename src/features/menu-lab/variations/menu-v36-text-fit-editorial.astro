@@ -1,0 +1,41 @@
+<div class="w-full">
+  <nav data-menu-nav aria-label="Menu V36" class="menu-v36 grid grid-cols-2 border-y border-white/20 sm:grid-cols-3">
+    <button data-active="true" type="button" class="menu-v36-item">HOME</button>
+    <button type="button" class="menu-v36-item">STUDIO</button>
+    <button type="button" class="menu-v36-item">LAVORI</button>
+    <button type="button" class="menu-v36-item">METODO</button>
+    <button type="button" class="menu-v36-item">TEAM</button>
+    <button type="button" class="menu-v36-item">CONTATTI</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v36 {
+    gap: 1px;
+    column-rule: 1px solid rgb(255 255 255 / 0.14);
+    row-rule: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .menu-v36-item {
+    padding: 0.55rem 0.75rem;
+    font-family: var(--orbita-font-display);
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    color: rgb(255 255 255 / 0.55);
+    transition: color 0.25s ease, background-color 0.25s ease;
+  }
+
+  .menu-v36-item[data-active='true'],
+  .menu-v36-item:hover {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  @supports (text-fit: grow) {
+    .menu-v36-item {
+      text-fit: grow per-line-all 220%;
+    }
+  }
+</style>

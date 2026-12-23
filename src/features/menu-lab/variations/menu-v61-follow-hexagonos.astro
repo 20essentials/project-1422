@@ -1,0 +1,33 @@
+<div class="flex w-full justify-center">
+  <nav data-menu-nav data-tab-follow aria-label="Menu V61" class="menu-v61 relative flex w-max items-center gap-0 p-1">
+    <span data-tab-indicator aria-hidden="true" class="pointer-events-none absolute top-0 left-0 bg-white opacity-0 transition-[transform,width,height,opacity,border-shape] duration-300 ease-out"></span>
+    <button data-active="true" type="button" class="menu-v61-item" title="Home">HM</button>
+    <button type="button" class="menu-v61-item" title="Studio">ST</button>
+    <button type="button" class="menu-v61-item" title="Soluzioni">SL</button>
+    <button type="button" class="menu-v61-item" title="Lavori">LV</button>
+    <button type="button" class="menu-v61-item" title="Metodo">MT</button>
+    <button type="button" class="menu-v61-item" title="Contatti">CT</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v61-item {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.9rem;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    font-family: var(--orbita-font-display);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    transition: color 0.25s ease;
+  }
+
+  @supports (border-shape: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)) {
+    .menu-v61-item {
+      border-shape: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    }
+  }
+</style>

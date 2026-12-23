@@ -1,0 +1,85 @@
+<div class="flex w-full justify-center">
+  <div class="menu-v45-shell flex flex-col items-center gap-3 rounded-2xl border border-white/15 p-4">
+    <input class="menu-v45-input" type="checkbox" id="v45-night" />
+    <label for="v45-night" class="menu-v45-toggle" title="Cambia tema"></label>
+    <nav data-menu-nav aria-label="Menu V45" class="menu-v45-nav flex w-max items-center gap-1 rounded-full p-1">
+      <button data-active="true" type="button" class="menu-v45-item">Home</button>
+      <button type="button" class="menu-v45-item">Studio</button>
+      <button type="button" class="menu-v45-item">Soluzioni</button>
+      <button type="button" class="menu-v45-item">Contatti</button>
+    </nav>
+  </div>
+</div>
+
+<style>
+  .menu-v45-shell {
+    color-scheme: light;
+    background-image: linear-gradient(120deg, #fde293, #9dd5ff);
+    transition: background-image 0.4s ease;
+  }
+
+  .menu-v45-shell:has(#v45-night:checked) {
+    color-scheme: dark;
+  }
+
+  @supports (background-image: light-dark(linear-gradient(red), linear-gradient(red))) {
+    .menu-v45-shell {
+      background-image: light-dark(
+        linear-gradient(120deg, #fde293, #9dd5ff),
+        linear-gradient(120deg, #102a54, #4d3800)
+      );
+    }
+  }
+
+  .menu-v45-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .menu-v45-toggle {
+    position: relative;
+    width: 2.75rem;
+    height: 1.5rem;
+    border-radius: 9999px;
+    background-color: light-dark(#000000, #ffffff);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .menu-v45-toggle::after {
+    content: '';
+    position: absolute;
+    top: 0.2rem;
+    left: 0.2rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 9999px;
+    background-color: light-dark(#ffffff, #000000);
+    transition: translate 0.3s ease, background-color 0.3s ease;
+  }
+
+  .menu-v45-shell:has(#v45-night:checked) .menu-v45-toggle::after {
+    translate: 1.25rem 0;
+  }
+
+  .menu-v45-nav {
+    background-color: light-dark(rgb(255 255 255 / 0.55), rgb(0 0 0 / 0.55));
+    backdrop-filter: blur(12px);
+  }
+
+  .menu-v45-item {
+    padding: 0.4rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 11px;
+    color: light-dark(rgb(0 0 0 / 0.6), rgb(255 255 255 / 0.65));
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .menu-v45-item[data-active='true'] {
+    background-color: light-dark(#000000, #ffffff);
+    color: light-dark(#ffffff, #000000);
+  }
+</style>

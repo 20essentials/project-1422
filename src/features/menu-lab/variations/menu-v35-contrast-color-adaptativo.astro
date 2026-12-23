@@ -1,0 +1,102 @@
+<div class="flex w-full justify-center">
+  <div class="menu-v35-shell flex flex-col items-center gap-3 rounded-2xl border px-3 py-3 backdrop-blur-xl">
+    <input class="menu-v35-input" type="radio" name="v35-accent" id="v35-amber" checked />
+    <input class="menu-v35-input" type="radio" name="v35-accent" id="v35-blue" />
+    <input class="menu-v35-input" type="radio" name="v35-accent" id="v35-rose" />
+    <nav data-menu-nav aria-label="Menu V35" class="flex w-max items-center gap-1 rounded-full bg-black/40 p-1">
+      <button data-active="true" type="button" class="menu-v35-item">Home</button>
+      <button type="button" class="menu-v35-item">Studio</button>
+      <button type="button" class="menu-v35-item">Soluzioni</button>
+      <button type="button" class="menu-v35-item">Lavori</button>
+      <button type="button" class="menu-v35-item">Contatti</button>
+    </nav>
+    <div class="flex items-center gap-3">
+      <label for="v35-amber" class="menu-v35-swatch" style="--swatch: #f48c18" title="Ambra"></label>
+      <label for="v35-blue" class="menu-v35-swatch" style="--swatch: #4089dd" title="Blu"></label>
+      <label for="v35-rose" class="menu-v35-swatch" style="--swatch: #de466e" title="Rosa"></label>
+      <span class="menu-v35-cta">Contattaci</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .menu-v35-shell {
+    --accent: #f48c18;
+    color-scheme: dark;
+    background-color: light-dark(rgb(255 255 255 / 0.92), rgb(10 10 10 / 0.9));
+    border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+    box-shadow: 0 0 45px color-mix(in srgb, var(--accent) 14%, transparent);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .menu-v35-shell:has(#v35-blue:checked) {
+    --accent: #4089dd;
+  }
+
+  .menu-v35-shell:has(#v35-rose:checked) {
+    --accent: #de466e;
+  }
+
+  @supports (border-color: alpha(from red / 50%)) {
+    .menu-v35-shell {
+      border-color: alpha(from var(--accent) / 38%);
+      box-shadow: 0 0 45px alpha(from var(--accent) / 14%);
+    }
+  }
+
+  .menu-v35-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .menu-v35-item {
+    padding: 0.4rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.65);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .menu-v35-item[data-active='true'] {
+    background-color: var(--accent);
+    color: #000000;
+  }
+
+  .menu-v35-swatch {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    background-color: var(--swatch);
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    cursor: pointer;
+    transition: outline-color 0.25s ease, scale 0.25s ease;
+  }
+
+  .menu-v35-shell:has(#v35-amber:checked) label[for='v35-amber'],
+  .menu-v35-shell:has(#v35-blue:checked) label[for='v35-blue'],
+  .menu-v35-shell:has(#v35-rose:checked) label[for='v35-rose'] {
+    outline-color: var(--swatch);
+    scale: 1.15;
+  }
+
+  .menu-v35-cta {
+    padding: 0.35rem 0.8rem;
+    border-radius: 9999px;
+    background-color: var(--accent);
+    color: #000000;
+    font-size: 10px;
+    font-weight: 600;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  @supports (color: contrast-color(red)) {
+    .menu-v35-item[data-active='true'],
+    .menu-v35-cta {
+      color: contrast-color(var(--accent));
+    }
+  }
+</style>

@@ -1,0 +1,71 @@
+<div class="flex w-full justify-center">
+  <nav data-menu-nav data-tab-follow aria-label="Menu V57" class="menu-v57 relative flex w-max flex-col items-stretch gap-1 p-1">
+    <span data-tab-indicator aria-hidden="true" class="pointer-events-none absolute top-0 left-0 bg-white opacity-0 transition-[transform,width,height,opacity,border-shape] duration-300 ease-out"></span>
+    <button data-active="true" type="button" class="menu-v57-item menu-v57-a">Home</button>
+    <button type="button" class="menu-v57-item menu-v57-b">Studio</button>
+    <button type="button" class="menu-v57-item menu-v57-c">Soluzioni</button>
+    <button type="button" class="menu-v57-item menu-v57-d">Lavori</button>
+    <button type="button" class="menu-v57-item menu-v57-e">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v57-item {
+    position: relative;
+    z-index: 1;
+    width: 9rem;
+    padding: 0.45rem 1.2rem;
+    text-align: left;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    font-size: 11px;
+    border-radius: 6px;
+    transition: color 0.25s ease;
+  }
+
+  @supports (border-shape: circle()) {
+    .menu-v57-item {
+      border-radius: 0;
+    }
+
+    .menu-v57-a {
+      border-shape: shape(
+        from top left,
+        hline to calc(100% - 0.6rem),
+        line to right center,
+        line to calc(100% - 0.6rem) bottom,
+        hline to left,
+        close
+      );
+    }
+
+    .menu-v57-b {
+      border-shape: shape(
+        from left top,
+        line to 0.6rem center,
+        line to left bottom,
+        hline to right,
+        vline to top,
+        close
+      );
+    }
+
+    .menu-v57-c {
+      border-shape: polygon(0 0, 100% 0, calc(100% - 0.6rem) 50%, 100% 100%, 0 100%);
+    }
+
+    .menu-v57-d {
+      border-shape: shape(
+        from top left,
+        hline to right,
+        vline to bottom,
+        hline to 0.6rem,
+        line to 0 center,
+        close
+      );
+    }
+
+    .menu-v57-e {
+      border-shape: inset(0 round 9999px);
+    }
+  }
+</style>

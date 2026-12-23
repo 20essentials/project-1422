@@ -15,6 +15,30 @@ export const initMenuLab = (): void => {
   const root = document.querySelector<HTMLElement>('[data-menu-lab]');
   if (!root) return;
 
+  const syncShape = (target: HTMLElement, el: HTMLElement) => {
+    const style = getComputedStyle(target);
+    const borderShape = style.getPropertyValue('border-shape');
+    if (borderShape && borderShape !== 'none') {
+      el.style.setProperty('border-shape', borderShape);
+    } else {
+      el.style.removeProperty('border-shape');
+    }
+
+    const cornerShape = style.getPropertyValue('corner-shape');
+    if (cornerShape && cornerShape !== 'round') {
+      el.style.setProperty('corner-shape', cornerShape);
+    } else {
+      el.style.removeProperty('corner-shape');
+    }
+
+    const rotate = style.getPropertyValue('rotate');
+    if (rotate && rotate !== 'none') {
+      el.style.setProperty('rotate', rotate);
+    } else {
+      el.style.removeProperty('rotate');
+    }
+  };
+
   const place = (nav: HTMLElement, target: HTMLElement, el: HTMLElement) => {
     const navRect = nav.getBoundingClientRect();
     const rect = target.getBoundingClientRect();
@@ -22,6 +46,7 @@ export const initMenuLab = (): void => {
     el.style.height = `${rect.height}px`;
     el.style.transform = `translate(${rect.left - navRect.left - nav.clientLeft}px, ${rect.top - navRect.top - nav.clientTop}px)`;
     el.style.opacity = '1';
+    syncShape(target, el);
   };
 
   root.querySelectorAll<HTMLElement>('nav[data-menu-nav]').forEach((nav) => {
@@ -63,7 +88,7 @@ export const initMenuLab = (): void => {
         background.style.zIndex = '0';
         background.style.pointerEvents = 'none';
         background.style.transition =
-          'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
+          'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, border-shape 0.3s cubic-bezier(0.22, 1, 0.36, 1), corner-shape 0.3s ease, rotate 0.3s ease';
         nav.insertBefore(background, nav.firstChild);
       }
 

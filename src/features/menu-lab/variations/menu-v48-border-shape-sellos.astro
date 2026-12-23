@@ -1,0 +1,75 @@
+<div class="flex w-full flex-wrap justify-center gap-2">
+  <nav data-menu-nav aria-label="Menu V48" class="flex flex-wrap items-center justify-center gap-3">
+    <button data-active="true" type="button" class="menu-v48-item menu-v48-circle" title="Home">HM</button>
+    <button type="button" class="menu-v48-item menu-v48-hex" title="Studio">ST</button>
+    <button type="button" class="menu-v48-item menu-v48-star" title="Soluzioni">SL</button>
+    <button type="button" class="menu-v48-item menu-v48-ellipse" title="Lavori">LV</button>
+    <button type="button" class="menu-v48-item menu-v48-fold" title="Metodo">MT</button>
+    <button type="button" class="menu-v48-item menu-v48-diamond" title="Contatti">CT</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v48-item {
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border: 1.5px solid rgb(255 255 255 / 0.35);
+    background-color: transparent;
+    font-family: var(--orbita-font-display);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: rgb(255 255 255 / 0.7);
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    border-radius: 9999px;
+  }
+
+  @supports (border-shape: circle()) {
+    .menu-v48-item {
+      border-radius: 0;
+    }
+
+    .menu-v48-circle {
+      border-shape: circle();
+    }
+
+    .menu-v48-hex {
+      border-shape: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    }
+
+    .menu-v48-star {
+      border-shape: polygon(
+        50% 0,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+      );
+    }
+
+    .menu-v48-ellipse {
+      border-shape: ellipse(50% 38% at 50% 50%);
+    }
+
+    .menu-v48-fold {
+      border-shape: polygon(0 0, 100% 0, 100% 72%, 72% 100%, 0 100%);
+    }
+
+    .menu-v48-diamond {
+      border-shape: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+  }
+
+  .menu-v48-item:hover,
+  .menu-v48-item[data-active='true'] {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+  }
+</style>

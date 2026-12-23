@@ -1,0 +1,65 @@
+<div class="flex w-full justify-center">
+  <div class="menu-v46-scroller w-full max-w-md overflow-y-auto rounded-2xl border border-white/15 bg-white/[0.03]">
+    <div class="menu-v46-space" aria-hidden="true"></div>
+    <nav data-menu-nav aria-label="Menu V46" class="menu-v46-nav flex flex-wrap items-center justify-center gap-1.5 px-4 py-3">
+      <button data-active="true" type="button" class="menu-v46-item">Home</button>
+      <button type="button" class="menu-v46-item">Studio</button>
+      <button type="button" class="menu-v46-item">Soluzioni</button>
+      <button type="button" class="menu-v46-item">Lavori</button>
+      <button type="button" class="menu-v46-item">Metodo</button>
+      <button type="button" class="menu-v46-item">Contatti</button>
+    </nav>
+    <div class="menu-v46-space" aria-hidden="true"></div>
+  </div>
+</div>
+
+<style>
+  .menu-v46-scroller {
+    height: 9rem;
+    scrollbar-width: none;
+  }
+
+  .menu-v46-scroller::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu-v46-space {
+    height: 5rem;
+    background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+    background-size: 1rem 1rem;
+  }
+
+  .menu-v46-item {
+    padding: 0.45rem 0.9rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.15);
+    background-color: rgb(255 255 255 / 0.04);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.65);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .menu-v46-item[data-active='true'] {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  @keyframes v46-unclip {
+    from {
+      opacity: 0.1;
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @supports (timeline-trigger: --t view() entry 100% exit 0%) {
+    .menu-v46-item {
+      timeline-trigger: --t view() entry 100% exit 0%;
+      animation: v46-unclip 0.45s ease both;
+      animation-trigger: --t play-forwards play-backwards;
+    }
+  }
+</style>

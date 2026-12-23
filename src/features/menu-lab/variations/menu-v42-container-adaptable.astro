@@ -1,0 +1,47 @@
+<div class="flex w-full justify-center">
+  <div class="menu-v42-stage max-w-full rounded-2xl border border-white/10 p-3">
+    <nav data-menu-nav aria-label="Menu V42" class="menu-v42-nav flex w-max items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-2 py-1.5 backdrop-blur-xl">
+      <button data-active="true" type="button" class="menu-v42-item">Home</button>
+      <button type="button" class="menu-v42-item">Studio</button>
+      <button type="button" class="menu-v42-item v42-extra">Soluzioni</button>
+      <button type="button" class="menu-v42-item v42-extra">Lavori</button>
+      <button type="button" class="menu-v42-item v42-extra">Metodo</button>
+      <button type="button" class="menu-v42-item v42-extra">Team</button>
+      <button type="button" class="menu-v42-item v42-extra">Contatti</button>
+    </nav>
+  </div>
+</div>
+
+<style>
+  .menu-v42-stage {
+    container-type: inline-size;
+    resize: horizontal;
+    overflow: hidden;
+    min-width: 11rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .menu-v42-item {
+    padding: 0.45rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.65);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .menu-v42-item[data-active='true'] {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  .menu-v42-stage .v42-extra {
+    display: none;
+  }
+
+  @container (min-width: 460px) {
+    .menu-v42-stage .v42-extra {
+      display: inline-block;
+    }
+  }
+</style>

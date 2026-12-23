@@ -1,0 +1,36 @@
+<div class="flex w-full justify-center">
+  <nav data-menu-nav data-tab-follow aria-label="Menu V58" class="menu-v58 relative flex w-max items-center gap-1.5 p-1">
+    <span data-tab-indicator aria-hidden="true" class="pointer-events-none absolute top-0 left-0 bg-white opacity-0 transition-[transform,width,height,opacity,border-shape] duration-300 ease-out"></span>
+    <button data-active="true" type="button" class="menu-v58-item">Home</button>
+    <button type="button" class="menu-v58-item">Studio</button>
+    <button type="button" class="menu-v58-item">Soluzioni</button>
+    <button type="button" class="menu-v58-item">Lavori</button>
+    <button type="button" class="menu-v58-item">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v58-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.55rem 1.2rem;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    font-size: 11px;
+    border-radius: 9999px;
+    transition: color 0.25s ease;
+  }
+
+  @supports (border-shape: circle()) {
+    .menu-v58-item {
+      border: 0;
+      background-color: rgb(255 255 255 / 0.28);
+      border-shape: inset(0 round 9999px) inset(3px 0.4rem round 9999px);
+    }
+
+    .menu-v58 button.menu-v58-item[data-active='true'],
+    .menu-v58 button.menu-v58-item[data-current='true'] {
+      background-color: transparent;
+      color: #ffffff;
+    }
+  }
+</style>

@@ -1,0 +1,52 @@
+<div class="flex w-full justify-center">
+  <nav
+    data-menu-nav
+    aria-label="Menu V33"
+    class="menu-v33 grid w-max grid-cols-3 overflow-hidden rounded-2xl border border-white/15 bg-white/[0.04] backdrop-blur-xl"
+  >
+    <button data-active="true" type="button" class="menu-v33-item">Home</button>
+    <button type="button" class="menu-v33-item">Studio</button>
+    <button type="button" class="menu-v33-item">Soluzioni</button>
+    <button type="button" class="menu-v33-item">Lavori</button>
+    <button type="button" class="menu-v33-item">Metodo</button>
+    <button type="button" class="menu-v33-item">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v33 button {
+    padding: 0.75rem 1.4rem;
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.65);
+    border-right: 1px solid rgb(255 255 255 / 0.1);
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    transition: color 0.25s ease, background-color 0.25s ease;
+  }
+
+  .menu-v33 button:nth-child(3n) {
+    border-right: 0;
+  }
+
+  .menu-v33 button:nth-child(n + 4) {
+    border-bottom: 0;
+  }
+
+  .menu-v33 button[data-active='true'] {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  @supports (row-rule: 1px solid rgb(255 255 255 / 0.1)) {
+    .menu-v33 {
+      gap: 2px;
+      column-rule: 1px solid rgb(255 255 255 / 0.18);
+      row-rule: 1px dashed rgb(255 255 255 / 0.14);
+      rule-inset: 6px;
+      rule-break: intersection;
+    }
+
+    .menu-v33 button {
+      border: 0;
+    }
+  }
+</style>

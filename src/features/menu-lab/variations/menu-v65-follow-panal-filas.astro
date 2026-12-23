@@ -1,0 +1,55 @@
+<div class="flex w-full justify-center">
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V65"
+    class="menu-v65 relative block"
+    style="--w: 2.6rem; --h: 3rem; width: 10.4rem; height: 7.5rem"
+  >
+    <span data-tab-indicator aria-hidden="true" class="pointer-events-none absolute top-0 left-0 bg-white opacity-0 transition-[transform,width,height,opacity,border-shape] duration-300 ease-out"></span>
+    <button data-active="true" type="button" class="menu-v65-item menu-v65-a1" title="Home">HM</button>
+    <button type="button" class="menu-v65-item menu-v65-a2" title="Studio">ST</button>
+    <button type="button" class="menu-v65-item menu-v65-a3" title="Soluzioni">SL</button>
+    <button type="button" class="menu-v65-item menu-v65-b1" title="Lavori">LV</button>
+    <button type="button" class="menu-v65-item menu-v65-b2" title="Metodo">MT</button>
+    <button type="button" class="menu-v65-item menu-v65-b3" title="Team">TM</button>
+    <button type="button" class="menu-v65-item menu-v65-b4" title="Contatti">CT</button>
+    <button type="button" class="menu-v65-item menu-v65-c1" title="Archivio">AR</button>
+    <button type="button" class="menu-v65-item menu-v65-c2" title="Journal">JN</button>
+    <button type="button" class="menu-v65-item menu-v65-c3" title="About">AB</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v65-item {
+    position: absolute;
+    left: calc(50% + var(--dx) - var(--w) / 2);
+    top: calc(50% + var(--dy) - var(--h) / 2);
+    display: grid;
+    place-items: center;
+    width: var(--w);
+    height: var(--h);
+    border: 1px solid rgb(255 255 255 / 0.32);
+    font-family: var(--orbita-font-display);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    transition: color 0.25s ease;
+  }
+
+  .menu-v65-a1 { --dx: calc(-1 * var(--w)); --dy: calc(var(--h) * -0.75); }
+  .menu-v65-a2 { --dx: 0rem; --dy: calc(var(--h) * -0.75); }
+  .menu-v65-a3 { --dx: var(--w); --dy: calc(var(--h) * -0.75); }
+  .menu-v65-b1 { --dx: calc(var(--w) * -1.5); --dy: 0rem; }
+  .menu-v65-b2 { --dx: calc(var(--w) * -0.5); --dy: 0rem; }
+  .menu-v65-b3 { --dx: calc(var(--w) * 0.5); --dy: 0rem; }
+  .menu-v65-b4 { --dx: calc(var(--w) * 1.5); --dy: 0rem; }
+  .menu-v65-c1 { --dx: calc(-1 * var(--w)); --dy: calc(var(--h) * 0.75); }
+  .menu-v65-c2 { --dx: 0rem; --dy: calc(var(--h) * 0.75); }
+  .menu-v65-c3 { --dx: var(--w); --dy: calc(var(--h) * 0.75); }
+
+  @supports (border-shape: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)) {
+    .menu-v65-item {
+      border-shape: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    }
+  }
+</style>

@@ -1,0 +1,41 @@
+<div class="flex w-full justify-center">
+  <nav data-menu-nav aria-label="Menu V50" class="menu-v50 flex w-max items-center gap-1.5">
+    <button data-active="true" type="button" class="menu-v50-item">Home</button>
+    <button type="button" class="menu-v50-item">Studio</button>
+    <button type="button" class="menu-v50-item">Soluzioni</button>
+    <button type="button" class="menu-v50-item">Lavori</button>
+    <button type="button" class="menu-v50-item">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v50-item {
+    display: grid;
+    place-items: center;
+    width: 6.5rem;
+    height: 2.5rem;
+    border: 1px dashed rgb(255 255 255 / 0.4);
+    background-color: transparent;
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.7);
+    transition: background-color 0.25s ease, color 0.25s ease;
+    border-radius: 6px;
+  }
+
+  @supports (border-shape: path('M0,0 L1,1')) {
+    .menu-v50-item {
+      border-radius: 0;
+      border-style: solid;
+      border-shape: path(
+        'M0,0 H104 V14 A6,6 0 0,0 104,26 V40 H0 V26 A6,6 0 0,0 0,14 Z'
+      );
+    }
+  }
+
+  .menu-v50-item:hover,
+  .menu-v50-item[data-active='true'] {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+  }
+</style>

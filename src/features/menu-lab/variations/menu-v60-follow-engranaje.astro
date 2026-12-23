@@ -1,0 +1,54 @@
+<div class="flex w-full justify-center">
+  <nav data-menu-nav data-tab-follow aria-label="Menu V60" class="menu-v60 relative flex w-max items-center p-1">
+    <span data-tab-indicator aria-hidden="true" class="pointer-events-none absolute top-0 left-0 bg-white opacity-0 transition-[transform,width,height,opacity,border-shape] duration-300 ease-out"></span>
+    <button data-active="true" type="button" class="menu-v60-item">Home</button>
+    <button type="button" class="menu-v60-item">Studio</button>
+    <button type="button" class="menu-v60-item">Soluzioni</button>
+    <button type="button" class="menu-v60-item">Lavori</button>
+    <button type="button" class="menu-v60-item">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v60-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.7rem 1.8rem;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    font-size: 11px;
+    transition: color 0.25s ease;
+  }
+
+  @supports (border-shape: shape(from top left, line to 0 0, close)) {
+    .menu-v60-item {
+      margin-left: -0.5rem;
+      padding-left: 2.1rem;
+      border-radius: 0;
+      border-shape: shape(
+        from 0.5rem top,
+        hline to right top,
+        vline to right 20%,
+        line to calc(100% - 0.5rem) 30%,
+        line to right 40%,
+        line to calc(100% - 0.5rem) 50%,
+        line to right 60%,
+        line to calc(100% - 0.5rem) 70%,
+        line to right 80%,
+        vline to right bottom,
+        hline to 0.5rem bottom,
+        vline to 0.5rem 80%,
+        line to left 70%,
+        line to 0.5rem 60%,
+        line to left 50%,
+        line to 0.5rem 40%,
+        line to left 30%,
+        line to 0.5rem 20%,
+        close
+      );
+    }
+
+    .menu-v60-item:first-of-type {
+      margin-left: 0;
+    }
+  }
+</style>

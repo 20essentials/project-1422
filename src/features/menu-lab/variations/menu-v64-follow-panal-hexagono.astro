@@ -1,0 +1,76 @@
+<div class="flex w-full justify-center">
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V64"
+    class="menu-v64 relative block"
+    style="--w: 3rem; --h: 3.45rem; width: 9rem; height: 8.625rem"
+  >
+    <span data-tab-indicator aria-hidden="true" class="pointer-events-none absolute top-0 left-0 bg-white opacity-0 transition-[transform,width,height,opacity,border-shape] duration-300 ease-out"></span>
+    <button data-active="true" type="button" class="menu-v64-item menu-v64-c" title="Home">HM</button>
+    <button type="button" class="menu-v64-item menu-v64-r" title="Studio">ST</button>
+    <button type="button" class="menu-v64-item menu-v64-l" title="Soluzioni">SL</button>
+    <button type="button" class="menu-v64-item menu-v64-br" title="Lavori">LV</button>
+    <button type="button" class="menu-v64-item menu-v64-bl" title="Metodo">MT</button>
+    <button type="button" class="menu-v64-item menu-v64-tr" title="Team">TM</button>
+    <button type="button" class="menu-v64-item menu-v64-tl" title="Contatti">CT</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v64-item {
+    position: absolute;
+    left: calc(50% + var(--dx) - var(--w) / 2);
+    top: calc(50% + var(--dy) - var(--h) / 2);
+    display: grid;
+    place-items: center;
+    width: var(--w);
+    height: var(--h);
+    border: 1px solid rgb(255 255 255 / 0.32);
+    font-family: var(--orbita-font-display);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    transition: color 0.25s ease;
+  }
+
+  .menu-v64-c {
+    --dx: 0rem;
+    --dy: 0rem;
+  }
+
+  .menu-v64-r {
+    --dx: var(--w);
+    --dy: 0rem;
+  }
+
+  .menu-v64-l {
+    --dx: calc(-1 * var(--w));
+    --dy: 0rem;
+  }
+
+  .menu-v64-br {
+    --dx: calc(var(--w) / 2);
+    --dy: calc(var(--h) * 0.75);
+  }
+
+  .menu-v64-bl {
+    --dx: calc(var(--w) / -2);
+    --dy: calc(var(--h) * 0.75);
+  }
+
+  .menu-v64-tr {
+    --dx: calc(var(--w) / 2);
+    --dy: calc(var(--h) * -0.75);
+  }
+
+  .menu-v64-tl {
+    --dx: calc(var(--w) / -2);
+    --dy: calc(var(--h) * -0.75);
+  }
+
+  @supports (border-shape: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)) {
+    .menu-v64-item {
+      border-shape: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    }
+  }
+</style>

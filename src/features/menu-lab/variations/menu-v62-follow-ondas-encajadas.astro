@@ -1,0 +1,35 @@
+<div class="flex w-full justify-center">
+  <nav data-menu-nav data-tab-follow aria-label="Menu V62" class="menu-v62 relative flex w-max items-center p-1">
+    <span data-tab-indicator aria-hidden="true" class="pointer-events-none absolute top-0 left-0 bg-white opacity-0 transition-[transform,width,height,opacity,border-shape] duration-300 ease-out"></span>
+    <button data-active="true" type="button" class="menu-v62-item">Home</button>
+    <button type="button" class="menu-v62-item">Studio</button>
+    <button type="button" class="menu-v62-item">Soluzioni</button>
+    <button type="button" class="menu-v62-item">Lavori</button>
+    <button type="button" class="menu-v62-item">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v62-item {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 44px;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    font-size: 11px;
+    transition: color 0.25s ease;
+  }
+
+  @supports (border-shape: path('M0,0 L1,1')) {
+    .menu-v62-item {
+      margin-left: -8px;
+      border-shape: path('M0,0 H88 Q96,22 88,44 H0 Q8,22 0,0 Z');
+    }
+
+    .menu-v62-item:first-of-type {
+      margin-left: 0;
+    }
+  }
+</style>

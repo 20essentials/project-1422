@@ -1,0 +1,43 @@
+<div class="flex w-full justify-center">
+  <nav data-menu-nav aria-label="Menu V47" class="flex w-max items-center gap-0">
+    <button data-active="true" type="button" class="menu-v47-item">Home</button>
+    <button type="button" class="menu-v47-item">Studio</button>
+    <button type="button" class="menu-v47-item">Soluzioni</button>
+    <button type="button" class="menu-v47-item">Lavori</button>
+    <button type="button" class="menu-v47-item">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v47-item {
+    position: relative;
+    padding: 0.55rem 1.5rem 0.55rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    background-color: transparent;
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.7);
+    transition: background-color 0.25s ease, color 0.25s ease;
+    border-radius: 6px;
+  }
+
+  @supports (border-shape: circle()) {
+    .menu-v47-item {
+      border-radius: 0;
+      border-shape: shape(
+        from top left,
+        hline to calc(100% - 0.7rem),
+        line to right center,
+        line to calc(100% - 0.7rem) bottom,
+        hline to left,
+        close
+      );
+    }
+  }
+
+  .menu-v47-item:hover,
+  .menu-v47-item[data-active='true'] {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+  }
+</style>

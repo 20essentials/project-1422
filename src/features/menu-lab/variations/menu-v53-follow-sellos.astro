@@ -1,0 +1,64 @@
+<div class="flex w-full justify-center">
+  <nav data-menu-nav data-tab-follow aria-label="Menu V53" class="menu-v53 relative flex w-max items-center gap-3 p-1">
+    <span data-tab-indicator aria-hidden="true" class="pointer-events-none absolute top-0 left-0 bg-white opacity-0 transition-[transform,width,height,opacity,border-shape] duration-300 ease-out"></span>
+    <button data-active="true" type="button" class="menu-v53-item menu-v53-circle" title="Home">HM</button>
+    <button type="button" class="menu-v53-item menu-v53-hex" title="Studio">ST</button>
+    <button type="button" class="menu-v53-item menu-v53-star" title="Soluzioni">SL</button>
+    <button type="button" class="menu-v53-item menu-v53-ellipse" title="Lavori">LV</button>
+    <button type="button" class="menu-v53-item menu-v53-diamond" title="Contatti">CT</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v53-item {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border: 1.5px solid rgb(255 255 255 / 0.35);
+    font-family: var(--orbita-font-display);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    border-radius: 9999px;
+    transition: color 0.25s ease;
+  }
+
+  @supports (border-shape: circle()) {
+    .menu-v53-item {
+      border-radius: 0;
+    }
+
+    .menu-v53-circle {
+      border-shape: circle();
+    }
+
+    .menu-v53-hex {
+      border-shape: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    }
+
+    .menu-v53-star {
+      border-shape: polygon(
+        50% 0,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+      );
+    }
+
+    .menu-v53-ellipse {
+      border-shape: ellipse(50% 38% at 50% 50%);
+    }
+
+    .menu-v53-diamond {
+      border-shape: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+  }
+</style>

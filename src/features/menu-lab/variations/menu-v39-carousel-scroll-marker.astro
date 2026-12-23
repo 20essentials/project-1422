@@ -1,0 +1,61 @@
+<div class="flex w-full justify-center">
+  <nav data-menu-nav aria-label="Menu V39" class="menu-v39 w-full max-w-xl overflow-x-auto">
+    <button data-active="true" type="button">Home</button>
+    <button type="button">Studio</button>
+    <button type="button">Soluzioni</button>
+    <button type="button">Lavori</button>
+    <button type="button">Metodo</button>
+    <button type="button">Team</button>
+    <button type="button">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v39 {
+    display: flex;
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+    scroll-snap-type: x mandatory;
+    scroll-marker-group: after;
+    scroll-marker-group: after tabs;
+  }
+
+  .menu-v39 button {
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.15);
+    border-radius: 9999px;
+    background-color: rgb(255 255 255 / 0.04);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.65);
+    transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .menu-v39 button[data-active='true'] {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+  }
+
+  .menu-v39::scroll-marker-group {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-block-start: 0.75rem;
+  }
+
+  .menu-v39 button::scroll-marker {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 9999px;
+    background-color: rgb(255 255 255 / 0.25);
+    transition: background-color 0.25s ease, scale 0.25s ease;
+  }
+
+  .menu-v39 button::scroll-marker:target-current {
+    background-color: #f48c18;
+    scale: 1.5;
+  }
+</style>

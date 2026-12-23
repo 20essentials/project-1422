@@ -1,0 +1,45 @@
+<div class="flex w-full justify-center">
+  <div focusgroup="radiogroup wrap" aria-label="Menu V43" class="menu-v43 flex w-max flex-wrap items-center gap-1 rounded-2xl border border-white/15 bg-white/[0.04] p-1.5 backdrop-blur-xl">
+    <input class="menu-v43-input" type="radio" name="v43-nav" id="v43-home" focusgroupstart checked />
+    <label for="v43-home" class="menu-v43-label">Home</label>
+    <input class="menu-v43-input" type="radio" name="v43-nav" id="v43-studio" />
+    <label for="v43-studio" class="menu-v43-label">Studio</label>
+    <input class="menu-v43-input" type="radio" name="v43-nav" id="v43-soluzioni" />
+    <label for="v43-soluzioni" class="menu-v43-label">Soluzioni</label>
+    <input class="menu-v43-input" type="radio" name="v43-nav" id="v43-lavori" />
+    <label for="v43-lavori" class="menu-v43-label">Lavori</label>
+    <input class="menu-v43-input" type="radio" name="v43-nav" id="v43-contatti" />
+    <label for="v43-contatti" class="menu-v43-label">Contatti</label>
+  </div>
+</div>
+
+<style>
+  .menu-v43-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .menu-v43-label {
+    padding: 0.45rem 0.9rem;
+    border-radius: 12px;
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.6);
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, corner-shape 0.25s ease;
+    corner-shape: round;
+  }
+
+  .menu-v43-input:checked + .menu-v43-label {
+    background-color: #ffffff;
+    color: #000000;
+    corner-shape: squircle;
+  }
+
+  .menu-v43-input:focus-visible + .menu-v43-label {
+    outline: 2px solid #f48c18;
+    outline-offset: 2px;
+  }
+</style>
