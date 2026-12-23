@@ -1,0 +1,95 @@
+<div class="menu-v121-stage relative flex w-full justify-center">
+  <span class="menu-v121-orb" aria-hidden="true"></span>
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V121"
+    class="menu-v121 relative flex w-max items-center gap-2 p-1.5"
+  >
+    <svg aria-hidden="true" class="menu-v121-filter" width="0" height="0">
+      <filter id="v121-liquid" primitiveUnits="objectBoundingBox">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.04" numOctaves="2" seed="19" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.05" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="menu-v121-thumb pointer-events-none absolute top-0 left-0 opacity-0 transition-[transform,width,height,opacity] duration-300"
+    ></span>
+    <button data-active="true" type="button" class="menu-v121-card"><span class="menu-v121-dot menu-v121-dot-live"></span>MISSIONE 01</button>
+    <button type="button" class="menu-v121-card"><span class="menu-v121-dot"></span>MISSIONE 02</button>
+    <button type="button" class="menu-v121-card"><span class="menu-v121-dot"></span>MISSIONE 03</button>
+    <button type="button" class="menu-v121-card"><span class="menu-v121-dot menu-v121-dot-live"></span>MISSIONE 04</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v121-stage {
+    isolation: isolate;
+  }
+
+  .menu-v121-orb {
+    position: absolute;
+    z-index: -1;
+    width: 18rem;
+    height: 4rem;
+    filter: blur(26px);
+    background: linear-gradient(90deg, rgb(16 185 129 / 0.45), rgb(6 182 212 / 0.45));
+    pointer-events: none;
+  }
+
+  .menu-v121 {
+    border-radius: 0;
+    background-color: rgb(187 187 188 / 0.08);
+    backdrop-filter: blur(8px) url(#v121-liquid) saturate(160%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  }
+
+  .menu-v121-thumb {
+    border-radius: 0;
+    background-color: rgb(52 211 153 / 0.22);
+    backdrop-filter: blur(6px) url(#v121-liquid) saturate(180%);
+    box-shadow:
+      inset 0 0 0 1px rgb(110 231 183 / 0.65),
+      inset 2px 2px 0 -1px rgb(255 255 255 / 0.85);
+  }
+
+  .menu-v121-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.95rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    font-family: var(--orbita-font-display);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgb(255 255 255 / 0.72);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v121-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border: 1px solid rgb(255 255 255 / 0.45);
+  }
+
+  .menu-v121-dot-live {
+    background: rgb(52 211 153 / 0.9);
+    border-color: rgb(110 231 183 / 0.9);
+  }
+
+  .menu-v121-card[data-active='true'],
+  .menu-v121-card[data-current='true'] {
+    color: #ecfdf5 !important;
+  }
+
+  .menu-v121-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+</style>

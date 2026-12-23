@@ -1,0 +1,97 @@
+<div class="menu-v117-stage relative flex w-full justify-center">
+  <span class="menu-v117-orb menu-v117-orb-a" aria-hidden="true"></span>
+  <span class="menu-v117-orb menu-v117-orb-b" aria-hidden="true"></span>
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V117"
+    class="menu-v117 relative flex w-max items-center gap-0 border border-white/20 bg-white/[0.05] p-1 backdrop-blur-2xl"
+  >
+    <svg aria-hidden="true" class="menu-v117-filter" width="0" height="0">
+      <filter id="v117-liquid" primitiveUnits="objectBoundingBox">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025 0.045" numOctaves="2" seed="14" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.055" xChannelSelector="R" yChannelSelector="B" />
+      </filter>
+    </svg>
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="menu-v117-thumb pointer-events-none absolute top-0 left-0 opacity-0 transition-[transform,width,height,opacity] duration-300"
+    ></span>
+    <button data-active="true" type="button" class="menu-v117-item">SPETTRO</button>
+    <button type="button" class="menu-v117-item">FASI</button>
+    <button type="button" class="menu-v117-item">RISONANZA</button>
+    <button type="button" class="menu-v117-item">ENERGIA</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v117-stage {
+    isolation: isolate;
+  }
+
+  .menu-v117-orb {
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    filter: blur(26px);
+    pointer-events: none;
+  }
+
+  .menu-v117-orb-a {
+    top: -0.75rem;
+    left: 15%;
+    width: 11rem;
+    height: 4rem;
+    background: radial-gradient(circle, rgb(34 211 238 / 0.55), transparent 70%);
+  }
+
+  .menu-v117-orb-b {
+    bottom: -0.75rem;
+    right: 15%;
+    width: 11rem;
+    height: 4rem;
+    background: radial-gradient(circle, rgb(244 114 182 / 0.55), transparent 70%);
+  }
+
+  .menu-v117 {
+    border-radius: 0;
+    box-shadow:
+      inset 2px 0 0 rgb(34 211 238 / 0.6),
+      inset -2px 0 0 rgb(244 114 182 / 0.6);
+  }
+
+  .menu-v117-thumb {
+    border-radius: 0;
+    background-color: rgb(187 187 188 / 0.34);
+    backdrop-filter: blur(6px) url(#v117-liquid) saturate(200%);
+    box-shadow:
+      inset 2px 0 0 rgb(34 211 238 / 0.85),
+      inset -2px 0 0 rgb(244 114 182 / 0.85),
+      inset 0 0 0 1px rgb(255 255 255 / 0.25),
+      0 0 16px rgb(168 85 247 / 0.2);
+  }
+
+  .menu-v117-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.55rem 1.05rem;
+    font-family: var(--orbita-font-display);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgb(255 255 255 / 0.72);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v117-item[data-active='true'],
+  .menu-v117-item[data-current='true'] {
+    color: #ffffff !important;
+  }
+
+  .menu-v117-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+</style>

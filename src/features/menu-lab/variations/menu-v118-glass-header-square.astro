@@ -1,0 +1,103 @@
+<div class="menu-v118-stage relative flex w-full justify-center">
+  <span class="menu-v118-orb" aria-hidden="true"></span>
+  <header class="menu-v118 relative flex w-full items-center justify-between gap-4 border border-white/20 bg-white/[0.06] px-3 py-2 backdrop-blur-xl">
+    <svg aria-hidden="true" class="menu-v118-filter" width="0" height="0">
+      <filter id="v118-liquid" primitiveUnits="objectBoundingBox">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.045" numOctaves="2" seed="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.045" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <a href="/" class="flex shrink-0 items-center gap-2 pl-2" aria-label="Orbita Studio">
+      <span class="menu-v118-mark" aria-hidden="true"></span>
+      <span class="font-oswald text-sm font-semibold tracking-[0.18em] uppercase">Orbita</span>
+    </a>
+    <nav
+      data-menu-nav
+      data-tab-follow
+      aria-label="Menu V118"
+      class="menu-v118-nav relative flex w-max items-center gap-0 border border-white/15 bg-white/[0.05] p-1"
+    >
+      <span
+        data-tab-indicator
+        aria-hidden="true"
+        class="menu-v118-thumb pointer-events-none absolute top-0 left-0 opacity-0 transition-[transform,width,height,opacity] duration-300"
+      ></span>
+      <button data-active="true" type="button" class="menu-v118-item">HOME</button>
+      <button type="button" class="menu-v118-item">SERVIZI</button>
+      <button type="button" class="menu-v118-item">PROGETTI</button>
+      <button type="button" class="menu-v118-item">CONTATTI</button>
+    </nav>
+    <a href="/" class="menu-v118-cta shrink-0 px-4 py-2 font-montserrat text-[11px] font-medium whitespace-nowrap">
+      Richiedi Consulenza
+    </a>
+  </header>
+</div>
+
+<style>
+  .menu-v118-stage {
+    isolation: isolate;
+  }
+
+  .menu-v118-orb {
+    position: absolute;
+    z-index: -1;
+    width: 20rem;
+    height: 4rem;
+    filter: blur(26px);
+    background: linear-gradient(90deg, rgb(64 132 255 / 0.45), rgb(249 115 22 / 0.4));
+    pointer-events: none;
+  }
+
+  .menu-v118 {
+    border-radius: 0;
+    background-color: rgb(187 187 188 / 0.12);
+    backdrop-filter: blur(8px) url(#v118-liquid) saturate(150%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.18),
+      inset 2px 2px 0 -1px rgb(255 255 255 / 0.8),
+      0 8px 22px rgb(0 0 0 / 0.25);
+  }
+
+  .menu-v118-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .menu-v118-mark {
+    width: 1rem;
+    height: 1rem;
+    border: 1.5px solid rgb(255 255 255 / 0.9);
+  }
+
+  .menu-v118-thumb {
+    border-radius: 0;
+    background-color: rgb(187 187 188 / 0.38);
+    backdrop-filter: blur(6px) url(#v118-liquid) saturate(170%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.3),
+      inset 2px 2px 0 -1px rgb(255 255 255 / 0.9);
+  }
+
+  .menu-v118-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.45rem 0.9rem;
+    font-family: var(--orbita-font-display);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgb(255 255 255 / 0.7);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v118-item[data-active='true'],
+  .menu-v118-item[data-current='true'] {
+    color: #ffffff !important;
+  }
+
+  .menu-v118-cta {
+    background-color: rgb(255 255 255 / 0.9);
+    color: #000000;
+  }
+</style>

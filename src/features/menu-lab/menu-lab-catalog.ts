@@ -106,6 +106,22 @@ import MenuV103 from "@/features/menu-lab/variations/menu-v103-glass-apple-tabs.
 import MenuV104 from "@/features/menu-lab/variations/menu-v104-dotted-grid-pill.astro";
 import MenuV105 from "@/features/menu-lab/variations/menu-v105-dashed-marching-bar.astro";
 import MenuV106 from "@/features/menu-lab/variations/menu-v106-follow-gradient-shapes.astro";
+import MenuV107 from "@/features/menu-lab/variations/menu-v107-apple-glass-square.astro";
+import MenuV108 from "@/features/menu-lab/variations/menu-v108-square-refraction-slabs.astro";
+import MenuV109 from "@/features/menu-lab/variations/menu-v109-glass-clipped-corners.astro";
+import MenuV110 from "@/features/menu-lab/variations/menu-v110-glass-tilted-squares.astro";
+import MenuV111 from "@/features/menu-lab/variations/menu-v111-glass-hud-brackets.astro";
+import MenuV112 from "@/features/menu-lab/variations/menu-v112-glass-sci-fi-bevel.astro";
+import MenuV113 from "@/features/menu-lab/variations/menu-v113-glass-rpg-slots.astro";
+import MenuV114 from "@/features/menu-lab/variations/menu-v114-glass-blueprint-hud.astro";
+import MenuV115 from "@/features/menu-lab/variations/menu-v115-glass-xp-bar.astro";
+import MenuV116 from "@/features/menu-lab/variations/menu-v116-glass-living-refract.astro";
+import MenuV117 from "@/features/menu-lab/variations/menu-v117-glass-prism-dispersion.astro";
+import MenuV118 from "@/features/menu-lab/variations/menu-v118-glass-header-square.astro";
+import MenuV119 from "@/features/menu-lab/variations/menu-v119-glass-dotted-stitch.astro";
+import MenuV120 from "@/features/menu-lab/variations/menu-v120-glass-hud-crosshair.astro";
+import MenuV121 from "@/features/menu-lab/variations/menu-v121-glass-mission-select.astro";
+import MenuV122 from "@/features/menu-lab/variations/menu-v122-glass-tactical-grid.astro";
 
 export interface MenuVariation {
   number: string;
@@ -750,5 +766,101 @@ export const MENU_VARIATIONS: MenuVariation[] = [
     title: "Follow · gradientes y formas",
     description: "El fondo degradado y la forma se sincronizan al pasar",
     component: MenuV106,
+  },
+  {
+    number: "V107",
+    title: "Apple glass · sin radio",
+    description: "Vidrio refractivo de aristas vivas con thumb cuadrado",
+    component: MenuV107,
+  },
+  {
+    number: "V108",
+    title: "Vidrio · losas cuadradas",
+    description: "Refracción sobre bandas de color con contorno recto",
+    component: MenuV108,
+  },
+  {
+    number: "V109",
+    title: "Vidrio · esquinas recortadas",
+    description: "clip-path biselado sobre vidrio con refracción SVG",
+    component: MenuV109,
+  },
+  {
+    number: "V110",
+    title: "Vidrio · cuadrados inclinados",
+    description: "Aristas rectas con ítems rotados y follower sin deformar",
+    component: MenuV110,
+  },
+  {
+    number: "V111",
+    title: "HUD · corchetes de vidrio",
+    description: "Panel cian con esquinas de mira y refracción líquida",
+    component: MenuV111,
+  },
+  {
+    number: "V112",
+    title: "HUD · bisel sci-fi",
+    description: "Vidrio octogonal con contorno achaflanado y refracción",
+    component: MenuV112,
+  },
+  {
+    number: "V113",
+    title: "RPG · ranuras de inventario",
+    description: "Casillas cuadradas con teclas y selector refractivo",
+    component: MenuV113,
+  },
+  {
+    number: "V114",
+    title: "HUD · blueprint punteado",
+    description: "Cuadrícula técnica, borde dashed y vidrio cian",
+    component: MenuV114,
+  },
+  {
+    number: "V115",
+    title: "HUD · barra de niveles",
+    description: "Segmentos de experiencia con marcas y vidrio verde",
+    component: MenuV115,
+  },
+  {
+    number: "V116",
+    title: "Vidrio · refracción viva",
+    description: "feTurbulence animado que muta la distorsión del cristal",
+    component: MenuV116,
+  },
+  {
+    number: "V117",
+    title: "Vidrio · dispersión prismática",
+    description: "Bordes cian y magenta sobre refracción de doble canal",
+    component: MenuV117,
+  },
+  {
+    number: "V118",
+    title: "Header · apple glass cuadrado",
+    description: "Cabecera sin radio con logo, nav refractiva y CTA",
+    component: MenuV118,
+  },
+  {
+    number: "V119",
+    title: "Vidrio · costura dotted",
+    description: "Cristal cuadrado con puntada interior y borde dotted",
+    component: MenuV119,
+  },
+  {
+    number: "V120",
+    title: "HUD · retícula y rotación",
+    description: "Barras de mira con pestañas inclinadas y vidrio rojo",
+    component: MenuV120,
+  },
+  {
+    number: "V121",
+    title: "HUD · selección de misiones",
+    description: "Tarjetas con indicadores de estado y vidrio táctico",
+    component: MenuV121,
+  },
+  {
+    number: "V122",
+    title: "HUD · cuadrícula táctica",
+    description: "Rejilla de radar con vidrio biselado y refracción",
+    component: MenuV122,
   },
 ];

@@ -1,0 +1,99 @@
+<div class="menu-v110-stage relative flex w-full justify-center">
+  <span class="menu-v110-orb menu-v110-orb-a" aria-hidden="true"></span>
+  <span class="menu-v110-orb menu-v110-orb-b" aria-hidden="true"></span>
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V110"
+    class="menu-v110 relative flex w-max items-center gap-1.5 p-1"
+  >
+    <svg aria-hidden="true" class="menu-v110-filter" width="0" height="0">
+      <filter id="v110-liquid" primitiveUnits="objectBoundingBox">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.06" numOctaves="3" seed="12" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.06" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="menu-v110-thumb pointer-events-none absolute top-0 left-0 opacity-0 transition-[transform,width,height,opacity] duration-300"
+    ></span>
+    <button data-active="true" type="button" class="menu-v110-item" style="rotate: -4deg">Home</button>
+    <button type="button" class="menu-v110-item" style="rotate: 0deg">Studio</button>
+    <button type="button" class="menu-v110-item" style="rotate: 4deg">Soluzioni</button>
+    <button type="button" class="menu-v110-item" style="rotate: 0deg">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v110-stage {
+    isolation: isolate;
+  }
+
+  .menu-v110-orb {
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    filter: blur(26px);
+    pointer-events: none;
+  }
+
+  .menu-v110-orb-a {
+    top: -0.5rem;
+    left: 15%;
+    width: 10rem;
+    height: 4rem;
+    background: radial-gradient(circle, rgb(99 102 241 / 0.55), transparent 70%);
+  }
+
+  .menu-v110-orb-b {
+    bottom: -0.5rem;
+    right: 15%;
+    width: 10rem;
+    height: 4rem;
+    background: radial-gradient(circle, rgb(236 72 153 / 0.5), transparent 70%);
+  }
+
+  .menu-v110 {
+    border-radius: 0;
+    background-color: rgb(187 187 188 / 0.12);
+    backdrop-filter: blur(8px) url(#v110-liquid) saturate(160%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.18),
+      inset 2px 2px 0 -1px rgb(255 255 255 / 0.8),
+      0 8px 20px rgb(0 0 0 / 0.2);
+  }
+
+  .menu-v110-thumb {
+    border-radius: 0;
+    background-color: rgb(187 187 188 / 0.38);
+    backdrop-filter: blur(5px) url(#v110-liquid) saturate(180%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.28),
+      inset 2px 2px 0 -1px rgb(255 255 255 / 0.9),
+      0 3px 10px rgb(0 0 0 / 0.2);
+  }
+
+  .menu-v110-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.72);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v110-item[data-active='true'],
+  .menu-v110-item[data-current='true'] {
+    color: #ffffff !important;
+  }
+
+  .menu-v110-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,73 @@
+<div class="menu-v122-stage relative flex w-full justify-center rounded-lg border border-white/10 px-4 py-8">
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V122"
+    class="menu-v122 relative flex w-max items-center gap-0.5 border border-white/20 bg-white/[0.06] p-1.5 backdrop-blur-2xl"
+  >
+    <svg aria-hidden="true" class="menu-v122-filter" width="0" height="0">
+      <filter id="v122-liquid" primitiveUnits="objectBoundingBox">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022 0.045" numOctaves="2" seed="21" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.055" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="menu-v122-thumb pointer-events-none absolute top-0 left-0 opacity-0 transition-[transform,width,height,opacity] duration-300"
+    ></span>
+    <button data-active="true" type="button" class="menu-v122-item">TATTICA</button>
+    <button type="button" class="menu-v122-item">RICONOSCIMENTO</button>
+    <button type="button" class="menu-v122-item">SCHIERAMENTO</button>
+    <button type="button" class="menu-v122-item">ESTRATTO</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v122-stage {
+    background-image:
+      radial-gradient(circle at center, rgb(255 255 255 / 0.12) 1px, transparent 1px),
+      linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 24px 24px, 8px 8px, 8px 8px;
+  }
+
+  .menu-v122 {
+    border-radius: 0;
+    clip-path: polygon(0.8rem 0, 100% 0, 100% calc(100% - 0.8rem), calc(100% - 0.8rem) 100%, 0 100%, 0 0.8rem);
+    background-color: rgb(187 187 188 / 0.12);
+    backdrop-filter: blur(8px) url(#v122-liquid) saturate(160%);
+  }
+
+  .menu-v122-thumb {
+    border-radius: 0;
+    background-color: rgb(187 187 188 / 0.38);
+    backdrop-filter: blur(6px) url(#v122-liquid) saturate(180%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.32),
+      inset 2px 2px 0 -1px rgb(255 255 255 / 0.9);
+  }
+
+  .menu-v122-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.55rem 1.05rem;
+    font-family: var(--orbita-font-display);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgb(255 255 255 / 0.72);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v122-item[data-active='true'],
+  .menu-v122-item[data-current='true'] {
+    color: #ffffff !important;
+  }
+
+  .menu-v122-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+</style>

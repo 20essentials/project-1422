@@ -1,0 +1,98 @@
+<div class="menu-v113-stage relative flex w-full justify-center">
+  <span class="menu-v113-orb" aria-hidden="true"></span>
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V113"
+    class="menu-v113 relative flex w-max items-center gap-2 p-2"
+  >
+    <svg aria-hidden="true" class="menu-v113-filter" width="0" height="0">
+      <filter id="v113-liquid" primitiveUnits="objectBoundingBox">
+        <feTurbulence type="fractalNoise" baseFrequency="0.028 0.04" numOctaves="2" seed="1" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.05" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="menu-v113-thumb pointer-events-none absolute top-0 left-0 opacity-0 transition-[transform,width,height,opacity] duration-300"
+    ></span>
+    <button data-active="true" type="button" class="menu-v113-slot" data-key="1">SPADA</button>
+    <button type="button" class="menu-v113-slot" data-key="2">SCUDO</button>
+    <button type="button" class="menu-v113-slot" data-key="3">ARMATURA</button>
+    <button type="button" class="menu-v113-slot" data-key="4">POZIONE</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v113-stage {
+    isolation: isolate;
+  }
+
+  .menu-v113-orb {
+    position: absolute;
+    z-index: -1;
+    width: 16rem;
+    height: 4rem;
+    filter: blur(22px);
+    background: linear-gradient(90deg, rgb(250 204 21 / 0.4), rgb(249 115 22 / 0.45));
+    pointer-events: none;
+  }
+
+  .menu-v113 {
+    border-radius: 0;
+    background-color: rgb(187 187 188 / 0.1);
+    backdrop-filter: blur(6px) url(#v113-liquid) saturate(160%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  }
+
+  .menu-v113-thumb {
+    border-radius: 0;
+    background-color: rgb(250 204 21 / 0.22);
+    backdrop-filter: blur(6px) url(#v113-liquid) saturate(190%);
+    box-shadow:
+      inset 0 0 0 1px rgb(253 224 71 / 0.65),
+      inset 2px 2px 0 -1px rgb(255 255 255 / 0.9),
+      0 0 14px rgb(250 204 21 / 0.2);
+  }
+
+  .menu-v113-slot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    font-family: var(--orbita-font-display);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: rgb(255 255 255 / 0.68);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v113-slot::before {
+    content: attr(data-key);
+    display: grid;
+    place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    font-family: var(--orbita-font-body);
+    font-size: 9px;
+    color: rgb(255 255 255 / 0.5);
+  }
+
+  .menu-v113-slot[data-active='true'],
+  .menu-v113-slot[data-current='true'] {
+    color: #fef9c3 !important;
+  }
+
+  .menu-v113-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,78 @@
+<div class="menu-v109-stage relative flex w-full justify-center">
+  <span class="menu-v109-orb" aria-hidden="true"></span>
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V109"
+    class="menu-v109 relative flex w-max items-center gap-1 p-2"
+  >
+    <svg aria-hidden="true" class="menu-v109-filter" width="0" height="0">
+      <filter id="v109-liquid" primitiveUnits="objectBoundingBox">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03 0.03" numOctaves="2" seed="6" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.05" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="menu-v109-thumb pointer-events-none absolute top-0 left-0 opacity-0 transition-[transform,width,height,opacity] duration-300"
+    ></span>
+    <button data-active="true" type="button" class="menu-v109-item">Home</button>
+    <button type="button" class="menu-v109-item">Studio</button>
+    <button type="button" class="menu-v109-item">Lavori</button>
+    <button type="button" class="menu-v109-item">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v109-stage {
+    isolation: isolate;
+  }
+
+  .menu-v109-orb {
+    position: absolute;
+    z-index: -1;
+    width: 14rem;
+    height: 4rem;
+    filter: blur(20px);
+    background: linear-gradient(90deg, rgb(34 211 238 / 0.5), rgb(244 114 182 / 0.5));
+    pointer-events: none;
+  }
+
+  .menu-v109 {
+    clip-path: polygon(1rem 0, 100% 0, 100% calc(100% - 1rem), calc(100% - 1rem) 100%, 0 100%, 0 1rem);
+    background-color: rgb(187 187 188 / 0.14);
+    backdrop-filter: blur(8px) url(#v109-liquid) saturate(160%);
+  }
+
+  .menu-v109-thumb {
+    clip-path: polygon(0.6rem 0, 100% 0, 100% calc(100% - 0.6rem), calc(100% - 0.6rem) 100%, 0 100%, 0 0.6rem);
+    background-color: rgb(187 187 188 / 0.38);
+    backdrop-filter: blur(6px) url(#v109-liquid) saturate(180%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.35),
+      inset 2px 2px 0 -1px rgb(255 255 255 / 0.9);
+  }
+
+  .menu-v109-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.55rem 1.1rem;
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.72);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v109-item[data-active='true'],
+  .menu-v109-item[data-current='true'] {
+    color: #ffffff !important;
+  }
+
+  .menu-v109-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+</style>

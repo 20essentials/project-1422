@@ -1,0 +1,82 @@
+<div class="menu-v120-stage relative flex w-full justify-center">
+  <span class="menu-v120-orb" aria-hidden="true"></span>
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V120"
+    class="menu-v120 relative flex w-max items-center gap-2 p-2"
+  >
+    <svg aria-hidden="true" class="menu-v120-filter" width="0" height="0">
+      <filter id="v120-liquid" primitiveUnits="objectBoundingBox">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="2" seed="17" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.055" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="menu-v120-thumb pointer-events-none absolute top-0 left-0 opacity-0 transition-[transform,width,height,opacity,rotate] duration-300"
+    ></span>
+    <button data-active="true" type="button" class="menu-v120-item" style="rotate: 0deg">RADAR</button>
+    <button type="button" class="menu-v120-item" style="rotate: -3deg">OBIETTIVI</button>
+    <button type="button" class="menu-v120-item" style="rotate: 3deg">SQUADRA</button>
+    <button type="button" class="menu-v120-item" style="rotate: 0deg">COMANDI</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v120-stage {
+    isolation: isolate;
+  }
+
+  .menu-v120-orb {
+    position: absolute;
+    z-index: -1;
+    width: 16rem;
+    height: 4rem;
+    filter: blur(24px);
+    background: linear-gradient(90deg, rgb(239 68 68 / 0.45), rgb(249 115 22 / 0.4));
+    pointer-events: none;
+  }
+
+  .menu-v120 {
+    border-radius: 0;
+    border-top: 1px solid rgb(248 113 113 / 0.5);
+    border-bottom: 1px solid rgb(248 113 113 / 0.5);
+    background-color: rgb(187 187 188 / 0.08);
+    backdrop-filter: blur(8px) url(#v120-liquid) saturate(160%);
+  }
+
+  .menu-v120-thumb {
+    border-radius: 0;
+    background-color: rgb(248 113 113 / 0.24);
+    backdrop-filter: blur(6px) url(#v120-liquid) saturate(180%);
+    box-shadow:
+      inset 0 0 0 1px rgb(252 165 165 / 0.65),
+      inset 2px 2px 0 -1px rgb(255 255 255 / 0.85);
+  }
+
+  .menu-v120-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.55rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    font-family: var(--orbita-font-display);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgb(255 255 255 / 0.72);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v120-item[data-active='true'],
+  .menu-v120-item[data-current='true'] {
+    color: #fef2f2 !important;
+  }
+
+  .menu-v120-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+</style>

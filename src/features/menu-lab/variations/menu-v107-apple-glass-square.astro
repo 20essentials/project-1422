@@ -1,0 +1,104 @@
+<div class="menu-v107-stage relative flex w-full justify-center">
+  <span class="menu-v107-orb menu-v107-orb-a" aria-hidden="true"></span>
+  <span class="menu-v107-orb menu-v107-orb-b" aria-hidden="true"></span>
+  <nav
+    data-menu-nav
+    data-tab-follow
+    aria-label="Menu V107"
+    class="menu-v107 relative flex w-max items-center gap-0 p-1"
+  >
+    <svg aria-hidden="true" class="menu-v107-filter" width="0" height="0">
+      <filter id="v107-liquid" primitiveUnits="objectBoundingBox">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025 0.05" numOctaves="2" seed="4" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.045" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <span
+      data-tab-indicator
+      aria-hidden="true"
+      class="menu-v107-thumb pointer-events-none absolute top-0 left-0 opacity-0 transition-[transform,width,height,opacity] duration-300"
+    ></span>
+    <button data-active="true" type="button" class="menu-v107-item">Home</button>
+    <button type="button" class="menu-v107-item">Studio</button>
+    <button type="button" class="menu-v107-item">Soluzioni</button>
+    <button type="button" class="menu-v107-item">Lavori</button>
+    <button type="button" class="menu-v107-item">Contatti</button>
+  </nav>
+</div>
+
+<style>
+  .menu-v107-stage {
+    isolation: isolate;
+  }
+
+  .menu-v107-orb {
+    position: absolute;
+    z-index: -1;
+    width: 11rem;
+    height: 5rem;
+    border-radius: 9999px;
+    filter: blur(24px);
+    pointer-events: none;
+  }
+
+  .menu-v107-orb-a {
+    top: -0.75rem;
+    left: calc(50% - 10rem);
+    background: radial-gradient(circle, rgb(64 132 255 / 0.55), transparent 70%);
+  }
+
+  .menu-v107-orb-b {
+    right: calc(50% - 10rem);
+    bottom: -0.75rem;
+    background: radial-gradient(circle, rgb(255 138 92 / 0.5), transparent 70%);
+  }
+
+  .menu-v107 {
+    --glass: #bbbbbc;
+    --light: #ffffff;
+    --dark: #000000;
+    border-radius: 0;
+    background-color: color-mix(in srgb, var(--glass) 12%, transparent);
+    backdrop-filter: blur(8px) url(#v107-liquid) saturate(150%);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--light) 16%, transparent),
+      inset 2px 2px 0 -1px color-mix(in srgb, var(--light) 85%, transparent),
+      inset -2px -2px 0 -1px color-mix(in srgb, var(--light) 60%, transparent),
+      inset 0 4px 6px -3px color-mix(in srgb, var(--dark) 22%, transparent),
+      0 8px 20px color-mix(in srgb, var(--dark) 12%, transparent);
+  }
+
+  .menu-v107-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .menu-v107-thumb {
+    border-radius: 0;
+    background-color: color-mix(in srgb, var(--glass) 38%, transparent);
+    backdrop-filter: blur(5px) url(#v107-liquid) saturate(170%);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--light) 20%, transparent),
+      inset 2px 2px 0 -1px color-mix(in srgb, var(--light) 92%, transparent),
+      inset -2px -2px 0 -1px color-mix(in srgb, var(--light) 70%, transparent),
+      0 3px 8px color-mix(in srgb, var(--dark) 14%, transparent);
+  }
+
+  .menu-v107-item {
+    position: relative;
+    z-index: 1;
+    padding: 0.6rem 1.1rem;
+    font-family: var(--orbita-font-body);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: rgb(255 255 255 / 0.72);
+    transition: color 0.25s ease;
+  }
+
+  .menu-v107-item[data-active='true'],
+  .menu-v107-item[data-current='true'] {
+    color: #ffffff !important;
+  }
+</style>
