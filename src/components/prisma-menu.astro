@@ -1,0 +1,285 @@
+---
+interface Props {
+  current: string;
+}
+
+interface SceneLink {
+  href: string;
+  keyword: string;
+  effect: string;
+  description: string;
+}
+
+const baseUrl = (path: string) => {
+  const base = import.meta.env.BASE_URL ?? '/';
+  return `${base.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
+};
+
+const { current } = Astro.props;
+
+const scenes: SceneLink[] = [
+  {
+    href: 'scene',
+    keyword: 'Orbita',
+    effect: 'Scena originale',
+    description:
+      'La nuvola di particelle che attraversa razzo, satellite, terra e astronauta, con griglia di rumore sul fondo nero.',
+  },
+  {
+    href: 'scene-2',
+    keyword: 'Bagliore',
+    effect: 'Bloom luminoso',
+    description:
+      'Le particelle brillano con un alone neon e la palette cambia tinta nel tempo, mentre lo scroll attraversa le forme.',
+  },
+  {
+    href: 'scene-3',
+    keyword: 'Polvere',
+    effect: 'Pioggia fitta di particelle',
+    description:
+      'Decine di migliaia di puntini minuscoli e ravvicinati, come sabbia cosmica sospesa, con la stessa metamorfosi della scena originale.',
+  },
+  {
+    href: 'scene-4',
+    keyword: 'Rotazione',
+    effect: 'Rotazione della camera',
+    description:
+      'La camera orbita intorno alla scena: punto di vista, beccheggio e rollio seguono lo scroll e il movimento del mouse.',
+  },
+  {
+    href: 'scene-5',
+    keyword: 'Onde',
+    effect: 'Onde e increspature',
+    description:
+      'Onde radiali attraversano le particelle e il cursore genera increspature concentriche che deformano e illuminano la nuvola.',
+  },
+  {
+    href: 'scene-6',
+    keyword: 'Vortice',
+    effect: 'Vortice e scie',
+    description:
+      'Le particelle ruotano in un mulinello con scie luminose persistenti e colori che scivolano lungo la spirale.',
+  },
+  {
+    href: 'scene-7',
+    keyword: 'Cromatica',
+    effect: 'Aberrazione cromatica',
+    description:
+      'Frattura RGB, scansione e grana fotografica, con la palette che cambia tinta e la camera che respira.',
+  },
+  {
+    href: 'scene-8',
+    keyword: 'Gravedad',
+    effect: 'Attrazione gravitazionale',
+    description:
+      'Un pozzo di gravità risucchia le particelle verso il centro e le comprime in profondità, in tonalità viola e indaco.',
+  },
+  {
+    href: 'scene-9',
+    keyword: 'Latido',
+    effect: 'Pulso ritmico',
+    description:
+      'Tutta la nuvola respira a ritmo di battito: scala e dimensione dei punti pulsano insieme a una palette corallo e oro.',
+  },
+  {
+    href: 'scene-10',
+    keyword: 'Galaxia',
+    effect: 'Disco galattico',
+    description:
+      'Le particelle si trasformano in una galassia a due bracci spirali generata proceduralmente, fra blu profondo e oro.',
+  },
+];
+---
+
+<nav class="prisma-nav" aria-label="Scene Lab — Prisma">
+  {
+    scenes.map((scene) => (
+      <a
+        class="prisma-item"
+        href={baseUrl(scene.href)}
+        data-current={scene.href === current ? 'true' : 'false'}
+        aria-current={scene.href === current ? 'page' : undefined}
+      >
+        <span class="prisma-keyword">{scene.keyword}</span>
+        <span class="prisma-tip" role="tooltip">
+          <span class="prisma-tip-title">{scene.effect}</span>
+          <span class="prisma-tip-text">{scene.description}</span>
+        </span>
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .prisma-nav {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+    max-width: calc(100vw - 1rem);
+    padding: 0.35rem;
+    border-radius: 999px;
+    background: linear-gradient(
+      115deg,
+      rgb(34 211 238 / 0.14),
+      rgb(255 255 255 / 0.045) 45%,
+      rgb(244 114 182 / 0.14)
+    );
+    box-shadow:
+      inset 1px 0 0 rgb(34 211 238 / 0.55),
+      inset -1px 0 0 rgb(244 114 182 / 0.55),
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      inset 0 -1px 0 rgb(255 255 255 / 0.12),
+      0 10px 28px rgb(0 0 0 / 0.35);
+    transform: translateX(-50%);
+    font-family: 'Montserrat Variable', system-ui, sans-serif;
+    white-space: nowrap;
+  }
+
+  .prisma-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    color: rgb(255 255 255 / 0.68);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      color 0.25s ease,
+      background 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .prisma-item:hover,
+  .prisma-item:focus-visible,
+  .prisma-item[data-current='true'] {
+    color: #ffffff;
+    background: linear-gradient(
+      115deg,
+      rgb(34 211 238 / 0.26),
+      rgb(255 255 255 / 0.12),
+      rgb(244 114 182 / 0.26)
+    );
+    box-shadow:
+      inset 2px 0 0 rgb(34 211 238 / 0.75),
+      inset -2px 0 0 rgb(244 114 182 / 0.75),
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      0 4px 14px rgb(0 0 0 / 0.25);
+    outline: none;
+  }
+
+  .prisma-tip {
+    position: absolute;
+    top: calc(100% + 0.7rem);
+    left: 50%;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    width: 236px;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 0.95rem;
+    background: rgb(8 10 16 / 0.86);
+    box-shadow:
+      inset 1px 0 0 rgb(34 211 238 / 0.35),
+      inset -1px 0 0 rgb(244 114 182 / 0.35),
+      0 16px 40px rgb(0 0 0 / 0.5);
+    color: rgb(255 255 255 / 0.68);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: 0;
+    text-align: left;
+    text-transform: none;
+    white-space: normal;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 6px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .prisma-item:hover .prisma-tip,
+  .prisma-item:focus-visible .prisma-tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .prisma-item:first-child .prisma-tip {
+    left: 0;
+    transform: translate(0, 6px);
+  }
+
+  .prisma-item:first-child:hover .prisma-tip,
+  .prisma-item:first-child:focus-visible .prisma-tip {
+    transform: translate(0, 0);
+  }
+
+  .prisma-item:last-child .prisma-tip {
+    right: 0;
+    left: auto;
+    transform: translate(0, 6px);
+  }
+
+  .prisma-item:last-child:hover .prisma-tip,
+  .prisma-item:last-child:focus-visible .prisma-tip {
+    transform: translate(0, 0);
+  }
+
+  .prisma-tip-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .prisma-tip-title::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 2px;
+    background: linear-gradient(135deg, #22d3ee, #ffffff, #f472b6);
+    box-shadow: 0 0 10px rgb(244 114 182 / 0.6);
+    transform: rotate(45deg);
+  }
+
+  .prisma-tip-text {
+    display: block;
+  }
+
+  @media (max-width: 760px) {
+    .prisma-nav {
+      top: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.1rem;
+      width: calc(100vw - 1rem);
+      padding: 0.3rem;
+      border-radius: 1.4rem;
+    }
+
+    .prisma-item {
+      padding: 0.4rem 0.6rem;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    .prisma-tip {
+      width: min(236px, 78vw);
+    }
+  }
+</style>
